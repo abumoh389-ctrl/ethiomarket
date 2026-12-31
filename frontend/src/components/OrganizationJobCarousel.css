@@ -1,0 +1,533 @@
+/* ==========================================
+   ORGANIZATION CAROUSEL CONTAINER
+   DIFFERENT USERS SIDE BY SIDE
+========================================== */
+
+.organization-job-carousels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    column-gap: 20px;
+    row-gap: 22px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* ==========================================
+   ORGANIZATION SECTION
+   ONE USER = ONE TINDER CAROUSEL
+========================================== */
+
+.organization-stack-section {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 8px 0 12px;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    /* Must be visible so stacked back-cards are not clipped */
+    overflow: visible;
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   ORGANIZATION HEADER
+========================================== */
+
+.organization-stack-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 9px;
+    margin-bottom: 11px;
+}
+
+.organization-stack-identity {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+.organization-stack-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    color: #087f5b;
+    background: #eaf6f0;
+}
+
+.organization-stack-identity h3 {
+    margin: 0;
+    color: #172b22;
+    font-size: 14px;
+    font-weight: 750;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.organization-stack-identity p {
+    margin: 2px 0 0;
+    color: #718078;
+    font-size: 10px;
+    line-height: 1.3;
+}
+
+.organization-stack-count {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    padding: 5px 9px;
+    border-radius: 20px;
+    color: #087f5b;
+    background: #edf7f2;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* ==========================================
+   TINDER STACK STAGE
+   padding-bottom must accommodate the furthest
+   back card's translateY offset (15px) plus a
+   small shadow buffer so stacked cards never
+   bleed outside the stage and overlap siblings.
+========================================== */
+
+.organization-tinder-stage {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    isolation: isolate;
+    perspective: 1000px;
+    /* 15px (third-card offset) + 8px buffer = 23px reserve */
+    padding: 0 0 35px;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    box-sizing: border-box;
+    /* Ensure the stage always contains its absolutely-positioned children */
+    overflow: visible;
+}
+
+/* ==========================================
+   ALL CARDS
+   Every card fills its parent width; the
+   absolute-positioned back cards must not
+   influence the stage's layout height, so
+   only the front card is position: relative.
+========================================== */
+
+.organization-tinder-card {
+    width: 100%;
+    min-width: 0;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none;
+    transform-origin: center top;
+    will-change: transform, opacity;
+    transition:
+        transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 420ms ease;
+}
+
+.organization-tinder-card > * {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   FRONT CARD — drives the stage height
+   Must be position: relative (not absolute)
+   so the tinder-stage auto-heights to it.
+========================================== */
+
+.organization-tinder-active {
+    position: relative;
+    z-index: 3;
+    cursor: grab;
+}
+
+.organization-tinder-stage.is-dragging .organization-tinder-active {
+    cursor: grabbing;
+}
+
+.organization-tinder-stage.is-dragging .organization-tinder-card {
+    user-select: none;
+}
+
+/* ==========================================
+   SECOND CARD — behind the front card
+   position: absolute so it does NOT add to
+   the stage's layout height.
+========================================== */
+
+.organization-tinder-second {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    transform: translateY(8px) scale(0.97);
+    transform-origin: center top;
+    opacity: 0.85;
+    pointer-events: none;
+    filter: saturate(0.9);
+}
+
+.organization-tinder-second > * {
+    box-shadow: 0 7px 18px rgba(20, 50, 35, 0.07);
+}
+
+/* ==========================================
+   THIRD CARD — furthest back
+   position: absolute so it does NOT add to
+   the stage's layout height.
+========================================== */
+
+.organization-tinder-third {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    transform: translateY(15px) scale(0.94);
+    transform-origin: center top;
+    opacity: 0.55;
+    pointer-events: none;
+    filter: saturate(0.75);
+}
+
+.organization-tinder-third > * {
+    box-shadow: 0 5px 14px rgba(20, 50, 35, 0.05);
+}
+
+/* ==========================================
+   PREVIEW CARD INTERACTION
+========================================== */
+
+.organization-tinder-second *,
+.organization-tinder-third * {
+    pointer-events: none !important;
+}
+
+/* ==========================================
+   NAVIGATION CONTROLS
+========================================== */
+
+.organization-tinder-controls {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 8px;
+}
+
+.organization-tinder-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 39px;
+    height: 39px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #ffffff;
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(15, 50, 30, 0.10);
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.organization-tinder-previous {
+    color: #64756b;
+}
+
+.organization-tinder-next {
+    color: #ffffff;
+    background: #087f5b;
+    box-shadow: 0 3px 12px rgba(8, 127, 91, 0.20);
+}
+
+.organization-tinder-button:hover {
+    transform: scale(1.07);
+}
+
+.organization-tinder-previous:hover {
+    color: #087f5b;
+    background: #edf7f2;
+}
+
+.organization-tinder-next:hover {
+    background: #066347;
+}
+
+/* ==========================================
+   RESET BUTTON
+========================================== */
+
+.organization-tinder-reset {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 31px;
+    height: 31px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    color: #087f5b;
+    background: #edf7f2;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.organization-tinder-reset:hover {
+    transform: rotate(-35deg);
+}
+
+/* ==========================================
+   POSITION INDICATORS
+========================================== */
+
+.organization-tinder-indicators {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.organization-tinder-indicators button {
+    flex: 0 0 auto;
+    width: 6px;
+    height: 6px;
+    padding: 0;
+    border: none;
+    border-radius: 20px;
+    background: #cbd8d0;
+    cursor: pointer;
+    transition:
+        width 0.25s ease,
+        background 0.25s ease;
+}
+
+.organization-tinder-indicators button.active {
+    width: 19px;
+    background: #087f5b;
+}
+
+/* ==========================================
+   SWIPE HINT
+========================================== */
+
+.organization-tinder-hint {
+    margin: 7px 0 0;
+    color: #89958e;
+    font-size: 10px;
+    text-align: center;
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+.organization-tinder-button:focus-visible,
+.organization-tinder-reset:focus-visible,
+.organization-tinder-indicators button:focus-visible {
+    outline: 3px solid rgba(8, 127, 91, 0.3);
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   LARGE DESKTOP
+   THREE USERS SIDE BY SIDE
+========================================== */
+
+@media (min-width: 1200px) {
+    .organization-job-carousels {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: 18px;
+        row-gap: 22px;
+    }
+}
+
+/* ==========================================
+   NORMAL DESKTOP
+   TWO USERS SIDE BY SIDE
+========================================== */
+
+@media (min-width: 769px) and (max-width: 1199px) {
+    .organization-job-carousels {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 16px;
+        row-gap: 18px;
+    }
+}
+
+/* ==========================================
+   TABLET
+   TWO USERS SIDE BY SIDE
+========================================== */
+
+@media (max-width: 768px) {
+    .organization-job-carousels {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 12px;
+        row-gap: 18px;
+    }
+
+    .organization-stack-section {
+        padding: 7px 0 10px;
+    }
+
+    .organization-stack-heading {
+        margin-bottom: 9px;
+    }
+
+    .organization-tinder-stage {
+        padding-bottom: 32px;
+    }
+
+    .organization-tinder-second {
+        transform: translateY(7px) scale(0.97);
+    }
+
+    .organization-tinder-third {
+        transform: translateY(13px) scale(0.94);
+    }
+
+    .organization-tinder-controls {
+        margin-top: 7px;
+    }
+}
+
+/* ==========================================
+   MOBILE
+   ONE USER PER ROW
+========================================== */
+
+@media (max-width: 480px) {
+    .organization-job-carousels {
+        grid-template-columns: minmax(0, 1fr);
+        column-gap: 0;
+        row-gap: 15px;
+    }
+
+    .organization-stack-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+    }
+
+    .organization-stack-identity {
+        gap: 7px;
+    }
+
+    .organization-stack-identity h3 {
+        font-size: 13px;
+    }
+
+    .organization-stack-identity p {
+        font-size: 9px;
+    }
+
+    .organization-stack-count {
+        padding: 5px 7px;
+        font-size: 9px;
+    }
+
+    .organization-tinder-stage {
+        padding-bottom: 28px;
+    }
+
+    .organization-tinder-second {
+        transform: translateY(6px) scale(0.965);
+    }
+
+    .organization-tinder-third {
+        transform: translateY(12px) scale(0.93);
+    }
+
+    .organization-tinder-controls {
+        gap: 12px;
+        margin-top: 6px;
+    }
+
+    .organization-tinder-button {
+        width: 35px;
+        height: 35px;
+    }
+
+    .organization-tinder-reset {
+        width: 29px;
+        height: 29px;
+    }
+
+    .organization-tinder-indicators {
+        margin-top: 8px;
+    }
+
+    .organization-tinder-hint {
+        font-size: 9px;
+        margin-top: 5px;
+    }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 360px) {
+    .organization-stack-heading {
+        gap: 5px;
+    }
+
+    .organization-stack-icon {
+        width: 29px;
+        height: 29px;
+    }
+
+    .organization-stack-identity h3 {
+        font-size: 12px;
+    }
+
+    .organization-stack-count {
+        padding: 4px 6px;
+        font-size: 8px;
+    }
+
+    .organization-tinder-button {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .organization-tinder-card,
+    .organization-tinder-button,
+    .organization-tinder-reset,
+    .organization-tinder-indicators button {
+        transition: none !important;
+    }
+}

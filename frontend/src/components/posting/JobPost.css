@@ -1,0 +1,280 @@
+.organization-job-form {
+    width: 100%;
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 28px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: #222;
+}
+
+.organization-job-header h2 {
+    margin: 0 0 8px;
+    color: #087f5b;
+    font-size: 25px;
+}
+
+.organization-job-header p {
+    color: #666;
+    margin-bottom: 18px;
+}
+
+.organization-job-form label {
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.organization-job-form input,
+.organization-job-form textarea,
+.organization-job-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    font: inherit;
+    background: #fff;
+    outline: none;
+}
+
+.organization-job-form input:focus,
+.organization-job-form textarea:focus,
+.organization-job-form select:focus {
+    border-color: #087f5b;
+    box-shadow: 0 0 0 2px #087f5b20;
+}
+
+.organization-job-form textarea {
+    resize: vertical;
+}
+
+.organization-job-form small {
+    color: #777;
+}
+
+.announcement-types {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.announcement-types button {
+    padding: 13px 8px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #f9fafb;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.announcement-types button.selected {
+    background: #e6f4ef;
+    border: 2px solid #087f5b;
+    color: #087f5b;
+}
+
+.organization-form-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px 0;
+    border-top: 1px solid #eee;
+}
+
+.organization-form-section h3 {
+    margin: 0 0 8px;
+    color: #087f5b;
+    font-size: 18px;
+}
+
+.organization-poster-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+    margin-top: 12px;
+}
+
+.organization-poster-preview img {
+    width: 100%;
+    max-width: 400px;
+    max-height: 450px;
+    object-fit: contain;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.organization-poster-preview button {
+    padding: 9px 15px;
+    color: #b42318;
+    background: #fff;
+    border: 1px solid #f0b8b3;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.organization-submit {
+    padding: 14px;
+    background: #087f5b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.organization-submit:hover {
+    background: #066849;
+}
+
+.organization-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.organization-error,
+.organization-success {
+    padding: 12px;
+    border-radius: 7px;
+}
+
+.organization-error {
+    color: #b42318;
+    background: #fef0ef;
+}
+
+.organization-success {
+    color: #087443;
+    background: #e9f8ef;
+}
+
+@media (max-width: 600px) {
+    .organization-job-form {
+        padding: 16px;
+        margin: 12px auto;
+    }
+
+    .announcement-types {
+        grid-template-columns: 1fr;
+    }
+
+    .organization-job-header h2 {
+        font-size: 21px;
+    }
+}
+
+
+
+
+/* =========================================
+   ETHIOPIAN DEADLINE DATE SELECTOR
+========================================= */
+
+.organization-ethiopian-date-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+    margin: 10px 0;
+}
+
+.organization-ethiopian-date-field>label {
+    color: #344c3b;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.organization-ethiopian-date-grid {
+    display: grid;
+    grid-template-columns: 0.75fr 1.6fr 0.9fr;
+    gap: 9px;
+    width: 100%;
+}
+
+.organization-ethiopian-date-grid select {
+    width: 100%;
+    min-width: 0;
+    min-height: 45px;
+    padding: 9px 8px;
+    border: 1px solid #dfe8e1;
+    border-radius: 8px;
+    outline: none;
+    color: #304637;
+    background: #fff;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.organization-ethiopian-date-grid select:focus {
+    border-color: #087f5b;
+    box-shadow: 0 0 0 3px rgba(8, 127, 91, 0.08);
+}
+
+/* =========================================
+   DEADLINE STATUS
+========================================= */
+
+.organization-deadline-status {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 10px;
+    padding: 11px 13px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.organization-deadline-status.active {
+    border: 1px solid #d2e9d8;
+    color: #087f5b;
+    background: #f0f9f2;
+}
+
+.organization-deadline-status.expired {
+    border: 1px solid #efd5d2;
+    color: #b42318;
+    background: #fff3f2;
+}
+
+.organization-deadline-status small {
+    font-size: 10px;
+    font-weight: 400;
+}
+
+.organization-date-help {
+    margin: 7px 0 14px;
+    color: #839087;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+    .organization-ethiopian-date-grid {
+        grid-template-columns: 0.7fr 1.5fr 0.85fr;
+        gap: 5px;
+    }
+
+    .organization-ethiopian-date-grid select {
+        min-height: 41px;
+        padding: 7px 4px;
+        font-size: 10px;
+    }
+
+    .organization-ethiopian-date-field>label {
+        font-size: 11px;
+    }
+
+    .organization-deadline-status {
+        padding: 9px 11px;
+    }
+}

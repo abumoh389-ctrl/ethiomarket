@@ -1,0 +1,142 @@
+.post-job-page {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 28px 24px;
+    box-sizing: border-box;
+}
+
+/* HEADER */
+.post-job-header {
+    margin-bottom: 26px;
+}
+
+.post-job-header h1 {
+    margin: 0 0 8px;
+    color: #202124;
+    font-size: 27px;
+    font-weight: 750;
+}
+
+.post-job-header p {
+    margin: 0;
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* TABS */
+.post-job-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.post-job-tabs button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    min-height: 76px;
+    padding: 12px 8px;
+
+    background: #ffffff;
+    color: #343a40;
+
+    border: 1px solid #e2e6e9;
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.4;
+
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.post-job-tabs button span {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    opacity: 0.75;
+}
+
+.post-job-tabs button:hover {
+    border-color: #087f5b;
+    background: #f2faf6;
+    color: #087f5b;
+    transform: translateY(-2px);
+}
+
+.post-job-tabs button.active {
+    background: #087f5b;
+    color: #ffffff;
+    border-color: #087f5b;
+    box-shadow: 0 4px 12px rgba(8, 127, 91, 0.18);
+}
+
+.post-job-tabs button.active span {
+    color: #ffffff;
+    opacity: 0.9;
+}
+
+.post-job-tabs button:focus-visible {
+    outline: 3px solid rgba(8, 127, 91, 0.25);
+    outline-offset: 3px;
+}
+
+/* CONTENT */
+.post-job-content {
+    width: 100%;
+    min-width: 0;
+}
+
+/* TABLET */
+@media (max-width: 800px) {
+    .post-job-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+    .post-job-page {
+        padding: 18px 12px;
+    }
+
+    .post-job-header h1 {
+        font-size: 23px;
+    }
+
+    .post-job-header p {
+        font-size: 13px;
+    }
+
+    .post-job-tabs {
+        gap: 8px;
+        margin-bottom: 22px;
+        padding-bottom: 12px;
+    }
+
+    .post-job-tabs button {
+        min-height: 70px;
+        padding: 10px 5px;
+        font-size: 12px;
+        border-radius: 10px;
+    }
+
+    .post-job-tabs button span {
+        font-size: 11px;
+    }
+}

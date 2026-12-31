@@ -1,0 +1,231 @@
+.job-alerts-page {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 22px 16px 40px;
+}
+
+.job-alerts-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.job-alerts-header span {
+    color: #087f5b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+}
+
+.job-alerts-header h1 {
+    margin: 4px 0;
+}
+
+.job-alerts-header p {
+    margin: 0;
+    color: #64716b;
+}
+
+.job-alerts-header > button {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border: 0;
+    border-radius: 9px;
+    background: #087f5b;
+    color: #fff;
+    padding: 0 14px;
+    font-weight: 700;
+}
+
+.job-alert-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 16px 0;
+    padding: 14px;
+    border: 1px solid #dde7e1;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.job-alert-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #34453d;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.job-alert-form input,
+.job-alert-form select {
+    height: 42px;
+    border: 1px solid #dce5df;
+    border-radius: 8px;
+    padding: 0 10px;
+}
+
+.job-alert-form button {
+    grid-column: 1 / -1;
+    height: 42px;
+    border: 0;
+    border-radius: 8px;
+    background: #087f5b;
+    color: #fff;
+    font-weight: 700;
+}
+
+.job-alert-search {
+    height: 46px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0 12px;
+    padding: 0 12px;
+    border: 1px solid #dde7e1;
+    border-radius: 10px;
+    background: #fff;
+    color: #087f5b;
+}
+
+.job-alert-search input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+}
+
+.job-alert-list {
+    display: grid;
+    gap: 10px;
+}
+
+.job-alert-card {
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid #e1e8e4;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.job-alert-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #eaf5f0;
+    color: #087f5b;
+}
+
+.job-alert-details h2 {
+    margin: 0 0 5px;
+    font-size: 16px;
+}
+
+.job-alert-details div {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 3px;
+    color: #64716b;
+    font-size: 12px;
+}
+
+.job-alert-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.job-alert-controls > button {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #f2d2d7;
+    border-radius: 8px;
+    background: #fff;
+    color: #b42318;
+}
+
+.job-alert-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #64716b;
+    font-size: 12px;
+}
+
+.job-alert-toggle input {
+    position: absolute;
+    opacity: 0;
+}
+
+.job-alert-toggle span {
+    width: 38px;
+    height: 22px;
+    position: relative;
+    border-radius: 999px;
+    background: #ccd5cf;
+}
+
+.job-alert-toggle span::after {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    top: 3px;
+    left: 3px;
+    border-radius: 50%;
+    background: #fff;
+    transition: 0.2s;
+}
+
+.job-alert-toggle input:checked + span {
+    background: #087f5b;
+}
+
+.job-alert-toggle input:checked + span::after {
+    transform: translateX(16px);
+}
+
+.job-alert-empty {
+    padding: 28px;
+    text-align: center;
+    border: 1px dashed #d6e0da;
+    border-radius: 12px;
+    color: #64716b;
+}
+
+@media (max-width: 620px) {
+    .job-alerts-header {
+        align-items: flex-start;
+    }
+
+    .job-alerts-header > button {
+        font-size: 12px;
+    }
+
+    .job-alert-form {
+        grid-template-columns: 1fr;
+    }
+
+    .job-alert-card {
+        grid-template-columns: 44px 1fr;
+    }
+
+    .job-alert-controls {
+        grid-column: 2;
+    }
+
+    .job-alert-icon {
+        width: 44px;
+        height: 44px;
+    }
+}

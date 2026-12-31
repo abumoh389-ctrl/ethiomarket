@@ -1,0 +1,85 @@
+.photo-scroll-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding-bottom: 96px;
+}
+
+.photo-scroll-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--em2-space-4);
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.photo-scroll-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--em2-space-1);
+}
+
+.photo-scroll-header h1 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--em2-space-2);
+  margin: 0;
+  font-size: 22px;
+  color: var(--color-text-main);
+}
+
+.photo-scroll-header p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+/* Keep the feed-type tabs reachable while scrolling the feed. */
+.photo-scroll-page .photo-feed-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--color-surface);
+  border-radius: 0 0 var(--em2-radius-md) var(--em2-radius-md);
+  box-shadow: 0 6px 18px var(--color-shadow-soft);
+}
+
+.photo-scroll-fab {
+  position: fixed;
+  right: max(var(--em2-space-4), env(safe-area-inset-right));
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--em2-space-2);
+  padding: 12px 18px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--em2-radius-full);
+  background: var(--color-primary);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 12px 28px var(--color-shadow-soft);
+}
+
+.photo-scroll-fab:hover,
+.photo-scroll-fab:focus-visible {
+  background: var(--color-primary-dark);
+}
+
+@media (max-width: 768px) {
+  .photo-scroll-content {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-scroll-fab {
+    transition: none !important;
+  }
+}

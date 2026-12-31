@@ -1,0 +1,84 @@
+.photo-report-reasons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--em2-space-2);
+  margin: 0;
+  padding: var(--em2-space-3);
+  border: 1px solid var(--em2-border);
+  border-radius: var(--em2-radius-md);
+}
+
+.photo-report-reasons legend {
+  padding: 0 var(--em2-space-2);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+.photo-report-reason {
+  display: flex;
+  align-items: center;
+  gap: var(--em2-space-2);
+  font-size: 14px;
+  color: var(--color-text-main);
+  cursor: pointer;
+}
+
+.photo-report-reason input {
+  accent-color: var(--color-primary);
+}
+
+.photo-report-submit {
+  margin-top: var(--em2-space-3);
+  width: 100%;
+}
+
+.photo-report-submit:disabled {
+  opacity: 0.55;
+}
+
+.photo-report-error {
+  margin: var(--em2-space-2) 0 0;
+  padding: var(--em2-space-2);
+  border-radius: var(--em2-radius-sm);
+  background: var(--em2-danger-soft);
+  color: var(--em2-danger);
+  font-size: 13px;
+}
+
+.photo-report-thanks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--em2-space-2);
+  padding: var(--em2-space-5);
+  color: var(--em2-success);
+  text-align: center;
+}
+
+.photo-report-thanks p {
+  margin: 0;
+  font-weight: 700;
+}
+
+.photo-report-thanks-note {
+  color: var(--color-text-secondary);
+  font-weight: 400;
+  font-size: 13px;
+}
+
+.photo-report-modal .spin {
+  animation: photo-report-spin 1s linear infinite;
+}
+
+@keyframes photo-report-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-report-modal .spin {
+    animation: none !important;
+  }
+}

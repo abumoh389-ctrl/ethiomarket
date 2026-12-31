@@ -1,0 +1,65 @@
+.photo-post-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--em2-space-4);
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding-bottom: var(--em2-space-5);
+}
+
+.photo-post-detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--em2-space-2);
+  align-self: flex-start;
+  padding: 8px 14px;
+  border: 1px solid var(--em2-border);
+  border-radius: var(--em2-radius-full);
+  background: var(--em2-surface);
+  color: var(--color-primary-dark);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.photo-post-detail-back:hover,
+.photo-post-detail-back:focus-visible {
+  background: var(--em2-primary-soft);
+}
+
+.photo-post-detail-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--em2-space-4);
+}
+
+.photo-post-detail-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--em2-space-2);
+  padding: var(--em2-space-5);
+}
+
+.photo-post-detail .spin {
+  animation: photo-post-detail-spin 1s linear infinite;
+}
+
+@keyframes photo-post-detail-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .photo-post-detail {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-post-detail .spin {
+    animation: none !important;
+  }
+}

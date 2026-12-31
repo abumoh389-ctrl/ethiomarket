@@ -1,0 +1,50 @@
+/* ============================================================================
+   SELLER COLLECTION ROW
+   Horizontal scroll of products under one seller header
+   ============================================================================ */
+
+.preview-seller-collection {
+    margin-bottom: 32px;
+}
+
+.preview-seller-collection-header {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
+}
+
+.preview-seller-header {
+    display: flex; align-items: center; gap: 6px; font-size: 13px;
+}
+
+.preview-seller-avatar {
+    width: 20px; height: 20px; border-radius: var(--radius-full); font-weight: 700; flex-shrink: 0;
+}
+
+.preview-seller-info { flex: 1; }
+
+.preview-seller-name { font-weight: 600; color: var(--color-text-main); }
+
+.preview-seller-verified { margin-left: 4px; vertical-align: middle; }
+
+.preview-collection-actions { display: flex; gap: 8px; }
+
+.preview-view-all-link {
+    background: transparent; border: none; padding: 0; color: var(--color-primary);
+    font-size: 12px; display: flex; align-items: center; gap: 4px;
+}
+
+.preview-seller-scroll {
+    display: flex; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none;
+}
+
+.preview-seller-scroll::-webkit-scrollbar { display: none; }
+
+.preview-product-card {
+    flex: 0 0 auto; margin-right: 12px; width: auto;
+}
+
+.preview-product-card:last-child { margin-right: 0; }
+
+@media (max-width: 768px) {
+    .preview-seller-collection-header { flex-direction: column; gap: 8px; align-items: flex-start; }
+    .preview-collection-actions { margin-top: 8px; }
+}

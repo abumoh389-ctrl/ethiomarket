@@ -1,0 +1,193 @@
+.photo-composer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--em2-space-3);
+}
+
+.photo-composer-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--em2-space-2);
+  padding: var(--em2-space-5);
+  border: 2px dashed var(--em2-border);
+  border-radius: var(--em2-radius-md);
+  background: var(--color-bg-warm);
+  text-align: center;
+  transition: border-color var(--em2-transition-fast),
+    background var(--em2-transition-fast);
+}
+
+.photo-composer-dropzone.dragging {
+  border-color: var(--color-primary);
+  background: var(--em2-primary-soft);
+}
+
+.photo-composer-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--em2-space-2);
+  padding: 10px 16px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--em2-radius-md);
+  background: var(--color-primary);
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.photo-composer-hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.photo-composer-previews {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: var(--em2-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photo-composer-preview {
+  position: relative;
+  border: 1px solid var(--em2-border);
+  border-radius: var(--em2-radius-md);
+  overflow: hidden;
+  background: var(--em2-surface-muted);
+}
+
+.photo-composer-preview img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.photo-composer-progress {
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--color-primary),
+    var(--color-accent-mint)
+  );
+  transition: width var(--em2-transition-normal);
+}
+
+.photo-composer-preview-actions {
+  position: absolute;
+  top: var(--em2-space-2);
+  right: var(--em2-space-2);
+  display: flex;
+  gap: var(--em2-space-1);
+}
+
+.photo-composer-preview-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: var(--em2-radius-full);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--color-primary-dark);
+  cursor: pointer;
+}
+
+.photo-composer-preview-actions button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.photo-composer-retry {
+  width: 100%;
+  padding: 4px;
+  border: none;
+  background: var(--em2-danger-soft);
+  color: var(--em2-danger);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.photo-composer-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+.photo-composer-caption {
+  width: 100%;
+  min-height: 96px;
+  padding: var(--em2-space-3);
+  border: 1px solid var(--em2-border);
+  border-radius: var(--em2-radius-md);
+  background: var(--em2-surface);
+  color: var(--color-text-main);
+  font: inherit;
+  resize: vertical;
+}
+
+.photo-composer select {
+  padding: 10px 12px;
+  border: 1px solid var(--em2-border);
+  border-radius: var(--em2-radius-md);
+  background: var(--em2-surface);
+  color: var(--color-text-main);
+  font: inherit;
+}
+
+.photo-composer-counter {
+  align-self: flex-end;
+  font-size: 11px;
+  color: var(--em2-text-muted);
+}
+
+.photo-composer-error {
+  margin: 0;
+  padding: var(--em2-space-2);
+  border-radius: var(--em2-radius-sm);
+  background: var(--em2-danger-soft);
+  color: var(--em2-danger);
+  font-size: 13px;
+}
+
+.photo-composer-success {
+  margin: 0;
+  padding: var(--em2-space-2);
+  border-radius: var(--em2-radius-sm);
+  background: var(--em2-success-soft);
+  color: var(--em2-success);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.photo-composer-publish {
+  align-self: stretch;
+}
+
+.photo-composer-publish:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.photo-composer .spin {
+  animation: photo-composer-spin 1s linear infinite;
+}
+
+@keyframes photo-composer-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-composer .spin,
+  .photo-composer-progress {
+    animation: none !important;
+    transition: none !important;
+  }
+}

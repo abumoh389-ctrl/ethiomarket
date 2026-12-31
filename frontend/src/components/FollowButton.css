@@ -1,0 +1,14 @@
+.follow-button-count {
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(8, 127, 91, 0.12);
+    color: #087f5b;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.follow-button.following .follow-button-count {
+    background: rgba(100, 113, 107, 0.14);
+    color: #64716b;
+}

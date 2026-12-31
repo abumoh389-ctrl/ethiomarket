@@ -1,0 +1,79 @@
+.recommendation-feedback {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--em2-space-1);
+}
+
+.recommendation-feedback-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: var(--em2-radius-full);
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.recommendation-feedback-trigger:hover,
+.recommendation-feedback-trigger:focus-visible {
+  background: var(--em2-primary-soft);
+  color: var(--color-primary-dark);
+}
+
+.recommendation-feedback-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 210px;
+  padding: var(--em2-space-2);
+  border: 1px solid var(--em2-border);
+  border-radius: var(--em2-radius-md);
+  background: var(--em2-surface);
+  box-shadow: var(--em2-shadow-md);
+}
+
+.recommendation-feedback-menu button {
+  display: flex;
+  align-items: center;
+  gap: var(--em2-space-2);
+  padding: 8px 10px;
+  border: none;
+  border-radius: var(--em2-radius-sm);
+  background: transparent;
+  color: var(--color-text-main);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.recommendation-feedback-menu button:hover,
+.recommendation-feedback-menu button:focus-visible {
+  background: var(--em2-primary-soft);
+  color: var(--color-primary-dark);
+}
+
+.recommendation-feedback-menu button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.recommendation-feedback-note {
+  margin: 0;
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recommendation-feedback-menu {
+    transition: none;
+  }
+}

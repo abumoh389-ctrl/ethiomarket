@@ -1,0 +1,355 @@
+/* ============================================
+   DAILY JOB DETAILS PAGE
+============================================ */
+
+.daily-details-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 32px 16px;
+    background: #f5f7f6;
+    box-sizing: border-box;
+}
+
+.daily-details-container {
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #e9eeeb;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.045);
+    box-sizing: border-box;
+}
+
+/* ============================================
+   LOADING
+============================================ */
+
+.daily-details-center {
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    color: #526159;
+}
+
+.daily-details-spinner {
+    width: 38px;
+    height: 38px;
+    border: 4px solid #e5eee9;
+    border-top-color: #087f5b;
+    border-radius: 50%;
+    animation: dailyDetailsSpin 0.8s linear infinite;
+}
+
+@keyframes dailyDetailsSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================================
+   ERROR
+============================================ */
+
+.daily-details-error {
+    width: 100%;
+    max-width: 480px;
+    padding: 24px;
+    background: #fff0f0;
+    border: 1px solid #ffd5d5;
+    border-radius: 12px;
+    color: #a52b2b;
+    box-sizing: border-box;
+}
+
+.daily-details-error h2 {
+    margin-top: 0;
+}
+
+/* ============================================
+   HEADER
+============================================ */
+
+.daily-details-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding-bottom: 26px;
+    border-bottom: 1px solid #edf0ee;
+}
+
+.daily-details-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+.daily-details-category {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #087f5b;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+}
+
+.daily-details-heading h1 {
+    margin: 0 0 12px;
+    color: #202b25;
+    font-size: 30px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.daily-details-location {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 0;
+    color: #6c7871;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.daily-details-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.daily-details-status.open {
+    color: #087f5b;
+    background: #e6f7ed;
+}
+
+.daily-details-status.closed {
+    color: #68736d;
+    background: #eef0ef;
+}
+
+/* ============================================
+   SECTIONS
+============================================ */
+
+.daily-details-section {
+    padding: 26px 0;
+    border-bottom: 1px solid #edf0ee;
+}
+
+.daily-details-section h2 {
+    margin: 0 0 18px;
+    color: #26352d;
+    font-size: 19px;
+    font-weight: 750;
+    line-height: 1.5;
+}
+
+.daily-details-description {
+    margin: 0;
+    color: #58655e;
+    font-size: 15px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* ============================================
+   INFORMATION GRID
+============================================ */
+
+.daily-details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,
+            minmax(210px, 1fr));
+    gap: 14px;
+}
+
+.daily-details-info-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 9px;
+    min-width: 0;
+    padding: 17px;
+    background: #f8faf9;
+    border: 1px solid #eef2ef;
+    border-radius: 11px;
+    box-sizing: border-box;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.daily-details-info-item:hover {
+    background: #f1f8f4;
+    border-color: #d8eade;
+}
+
+.daily-details-label {
+    display: block;
+    color: #849088;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.daily-details-info-item strong {
+    color: #26352d;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* ============================================
+   CONTACT
+============================================ */
+
+.daily-details-contact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 19px;
+    background: #f8faf9;
+    border: 1px solid #eef2ef;
+    border-radius: 11px;
+}
+
+.daily-details-phone {
+    margin: 8px 0 0;
+    color: #26352d;
+    font-size: 19px;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+.daily-details-call {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 115px;
+    padding: 12px 20px;
+    color: #ffffff;
+    background: #087f5b;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.daily-details-call:hover {
+    background: #066849;
+    transform: translateY(-1px);
+}
+
+.daily-details-muted {
+    color: #7c8981;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* ============================================
+   FOOTER
+============================================ */
+
+.daily-details-footer {
+    padding-top: 20px;
+    color: #526159;
+    font-size: 14px;
+}
+
+.daily-details-footer p {
+    margin: 0 0 8px;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+============================================ */
+
+@media (max-width: 768px) {
+
+    .daily-details-page {
+        padding: 18px 12px;
+    }
+
+    .daily-details-container {
+        padding: 22px 18px;
+        border-radius: 13px;
+    }
+
+    .daily-details-heading h1 {
+        font-size: 25px;
+    }
+
+    .daily-details-section {
+        padding: 22px 0;
+    }
+
+    .daily-details-section h2 {
+        font-size: 17px;
+    }
+
+    .daily-details-grid {
+        grid-template-columns: repeat(2,
+                minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .daily-details-page {
+        padding: 10px 8px;
+    }
+
+    .daily-details-container {
+        padding: 18px 14px;
+        border-radius: 10px;
+    }
+
+    .daily-details-header {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .daily-details-heading h1 {
+        font-size: 22px;
+    }
+
+    .daily-details-grid {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .daily-details-info-item {
+        padding: 14px;
+    }
+
+    .daily-details-contact {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .daily-details-call {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+}

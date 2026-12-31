@@ -1,0 +1,95 @@
+.photo-frame-objects {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.photo-frame-object {
+  position: absolute;
+  display: block;
+  border: 2px solid rgba(8, 127, 91, 0.35);
+  border-radius: 10px;
+  background: rgba(233, 240, 236, 0.4);
+  box-shadow: 0 12px 32px var(--color-shadow-soft);
+  will-change: transform;
+}
+
+.photo-frame-objects.intensity-bold .photo-frame-object {
+  border-color: rgba(8, 127, 91, 0.55);
+}
+
+.photo-frame-gradient {
+  position: absolute;
+  inset: 6px;
+  border-radius: 6px;
+  background: linear-gradient(
+    160deg,
+    rgba(167, 232, 200, 0.55),
+    rgba(8, 127, 91, 0.18)
+  );
+}
+
+.photo-frame-camera {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  width: 34px;
+  height: 22px;
+  border: 2px solid rgba(6, 78, 59, 0.6);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.photo-frame-camera-lens {
+  width: 12px;
+  height: 12px;
+  border: 3px solid rgba(6, 78, 59, 0.8);
+  border-radius: var(--em2-radius-full);
+}
+
+.photo-frame-camera-flash {
+  width: 4px;
+  height: 4px;
+  border-radius: var(--em2-radius-full);
+  background: rgba(6, 78, 59, 0.8);
+}
+
+.photo-frame-dot {
+  position: absolute;
+  display: block;
+  border-radius: var(--em2-radius-full);
+  background: radial-gradient(
+    circle,
+    rgba(8, 127, 91, 0.65),
+    rgba(167, 232, 200, 0.35)
+  );
+}
+
+.photo-frame-objects.intensity-bold .photo-frame-dot {
+  background: radial-gradient(
+    circle,
+    rgba(6, 78, 59, 0.8),
+    rgba(8, 127, 91, 0.4)
+  );
+}
+
+@media (max-width: 768px) {
+  .photo-frame-object {
+    transform: scale(0.75) rotate(var(--rotate, 0deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-frame-object,
+  .photo-frame-dot,
+  .photo-frame-objects {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,42 @@
+.social-action-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #edf1ef;
+}
+
+.social-action-bar button,
+.social-view-count {
+    min-height: 34px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 0;
+    background: transparent;
+    color: #64716b;
+}
+
+.social-action-bar button {
+    padding: 0 7px;
+    border-radius: 8px;
+}
+
+.social-action-bar button.active {
+    color: #c83f62;
+    background: #fff1f4;
+}
+
+.social-action-bar button:last-child {
+    margin-left: auto;
+}
+
+.social-view-count {
+    margin-right: auto;
+}
+
+.social-action-bar.compact button,
+.social-action-bar.compact .social-view-count {
+    font-size: 11px;
+}

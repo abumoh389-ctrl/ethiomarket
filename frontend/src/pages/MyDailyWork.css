@@ -1,0 +1,484 @@
+.my-daily-work-page {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 24px 50px;
+    box-sizing: border-box;
+    color: #1f2937;
+}
+
+.my-daily-work-page * {
+    box-sizing: border-box;
+}
+
+.my-daily-work-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 26px;
+}
+
+.my-daily-work-header h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    font-weight: 750;
+    color: #172b24;
+}
+
+.my-daily-work-header p {
+    margin: 0;
+    color: #6b7280;
+    line-height: 1.6;
+}
+
+.my-daily-work-create,
+.my-daily-work-save {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 11px 17px;
+    border: none;
+    border-radius: 10px;
+    background: #087f5b;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.my-daily-work-create:hover,
+.my-daily-work-save:hover {
+    background: #066b4d;
+    transform: translateY(-1px);
+}
+
+.my-daily-work-alert {
+    padding: 13px 16px;
+    margin-bottom: 18px;
+    border-radius: 9px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.my-daily-work-alert.error {
+    color: #991b1b;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+}
+
+.my-daily-work-alert.success {
+    color: #166534;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+}
+
+.my-daily-work-loading {
+    padding: 60px 20px;
+    text-align: center;
+    color: #6b7280;
+}
+
+.my-daily-work-summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 24px 0 16px;
+    color: #52635b;
+    font-size: 14px;
+}
+
+.my-daily-work-summary svg {
+    color: #087f5b;
+}
+
+.my-daily-work-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.my-daily-work-card {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.my-daily-work-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.my-daily-work-card-top h2 {
+    margin: 0 0 8px;
+    color: #1f352b;
+    font-size: 19px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.my-daily-work-location {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    color: #737b77;
+    font-size: 13px;
+}
+
+.my-daily-work-location svg {
+    flex-shrink: 0;
+    color: #087f5b;
+}
+
+.my-daily-work-status {
+    flex-shrink: 0;
+    padding: 6px 10px;
+    border-radius: 30px;
+    background: #dcfce7;
+    color: #166534;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.my-daily-work-status.expired,
+.my-daily-work-status.closed {
+    background: #f3f4f6;
+    color: #6b7280;
+}
+
+.my-daily-work-description {
+    margin: 16px 0;
+    color: #4b5563;
+    font-size: 14px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.my-daily-work-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    padding: 13px 0;
+    border-top: 1px solid #f0f1f2;
+    border-bottom: 1px solid #f0f1f2;
+}
+
+.my-daily-work-details span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #606b65;
+    font-size: 12px;
+}
+
+.my-daily-work-details svg {
+    color: #087f5b;
+    flex-shrink: 0;
+}
+
+.my-daily-work-payment {
+    margin-top: 14px;
+    color: #087f5b;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.my-daily-work-extra {
+    margin: 9px 0 0;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.my-daily-work-card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.my-daily-work-card-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 9px 15px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.my-daily-work-card-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.my-daily-work-edit-button {
+    background: #ecfdf5;
+    border-color: #bbf7d0 !important;
+    color: #087f5b;
+}
+
+.my-daily-work-edit-button:hover {
+    background: #d1fae5;
+}
+
+.my-daily-work-delete-button {
+    background: #fff1f2;
+    border-color: #fecdd3 !important;
+    color: #be123c;
+}
+
+.my-daily-work-delete-button:hover {
+    background: #ffe4e6;
+}
+
+/* EDIT FORM */
+
+.my-daily-work-edit-form {
+    padding: 23px;
+    margin-bottom: 25px;
+    border: 1px solid #d1e7dc;
+    border-radius: 15px;
+    background: #fbfefc;
+}
+
+.my-daily-work-edit-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.my-daily-work-edit-heading h2 {
+    margin: 0 0 6px;
+    color: #1f352b;
+    font-size: 21px;
+}
+
+.my-daily-work-edit-heading p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.my-daily-work-icon-button {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #e5e7eb;
+    border-radius: 9px;
+    background: #fff;
+    color: #4b5563;
+    cursor: pointer;
+}
+
+.my-daily-work-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.my-daily-work-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.my-daily-work-field.full {
+    grid-column: 1 / -1;
+}
+
+.my-daily-work-field label {
+    color: #374151;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.my-daily-work-field input,
+.my-daily-work-field textarea {
+    width: 100%;
+    min-height: 43px;
+    padding: 11px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: #1f2937;
+    font: inherit;
+    font-size: 14px;
+}
+
+.my-daily-work-field textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.my-daily-work-field input:focus,
+.my-daily-work-field textarea:focus {
+    border-color: #087f5b;
+    box-shadow: 0 0 0 3px rgba(8, 127, 91, 0.1);
+}
+
+.my-daily-work-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 17px;
+    color: #4b5563;
+    font-size: 13px;
+}
+
+.my-daily-work-checkbox input {
+    width: 16px;
+    height: 16px;
+    accent-color: #087f5b;
+}
+
+.my-daily-work-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.my-daily-work-cancel {
+    min-height: 42px;
+    padding: 10px 17px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #fff;
+    color: #4b5563;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.my-daily-work-save:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* EMPTY STATE */
+
+.my-daily-work-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 55px 20px;
+    border: 1px dashed #cbd5d1;
+    border-radius: 15px;
+    background: #fbfefc;
+    text-align: center;
+}
+
+.my-daily-work-empty-icon {
+    display: grid;
+    place-items: center;
+    width: 66px;
+    height: 66px;
+    margin-bottom: 16px;
+    border-radius: 50%;
+    background: #e6f5ee;
+    color: #087f5b;
+}
+
+.my-daily-work-empty h2 {
+    margin: 0 0 9px;
+    color: #1f352b;
+    font-size: 21px;
+}
+
+.my-daily-work-empty p {
+    max-width: 430px;
+    margin: 0 0 20px;
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+    .my-daily-work-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .my-daily-work-page {
+        padding: 20px 14px 35px;
+    }
+
+    .my-daily-work-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .my-daily-work-header h1 {
+        font-size: 24px;
+    }
+
+    .my-daily-work-create {
+        width: 100%;
+    }
+
+    .my-daily-work-card {
+        padding: 16px;
+    }
+
+    .my-daily-work-card-top {
+        flex-direction: column;
+    }
+
+    .my-daily-work-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .my-daily-work-field.full {
+        grid-column: auto;
+    }
+
+    .my-daily-work-edit-form {
+        padding: 16px;
+    }
+
+    .my-daily-work-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .my-daily-work-form-actions button {
+        width: 100%;
+    }
+
+    .my-daily-work-card-actions button {
+        flex: 1;
+    }
+}
+
+@media (max-width: 360px) {
+    .my-daily-work-details {
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .my-daily-work-card-actions {
+        flex-direction: column;
+    }
+}

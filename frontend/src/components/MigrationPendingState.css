@@ -1,0 +1,29 @@
+.migration-pending-state {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    min-height: 240px;
+    place-items: center;
+    padding: 28px 18px;
+    border: 1px dashed #9cc7b3;
+    border-radius: 14px;
+    background: #f5faf7;
+    color: #64716b;
+    text-align: center;
+}
+
+.migration-pending-state svg {
+    color: #087f5b;
+}
+
+.migration-pending-state h2 {
+    margin: 0;
+    color: #087f5b;
+    font-size: 18px;
+}
+
+.migration-pending-state p {
+    max-width: 560px;
+    margin: 0;
+    line-height: 1.6;
+}

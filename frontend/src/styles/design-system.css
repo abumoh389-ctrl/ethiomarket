@@ -1,0 +1,364 @@
+:root {
+    /* ---- Emerald token set (task 13.1) ---- */
+    --color-primary: #087F5B;
+    --color-primary-dark: #064E3B;
+    --color-primary-mid: #066347;
+    --color-bg-warm: #E9F0EC;
+    --color-bg-secondary: #DCE9E1;
+    --color-accent-mint: #A7E8C8;
+    --color-text-main: #18221E;
+    --color-text-secondary: #64716B;
+    --color-surface: #FFFFFF;
+    --color-shadow-soft: rgba(8, 127, 91, 0.08);
+    --color-glow-emerald: rgba(8, 127, 91, 0.15);
+
+    /* ---- Core EM2 tokens ---- */
+    --em2-primary: #087f5b;
+    --em2-primary-dark: #066347;
+    --em2-primary-soft: #eaf5f0;
+    --em2-background: #E9F0EC;
+    --em2-surface: #ffffff;
+    --em2-surface-muted: #f2f6f4;
+    --em2-text: #18221e;
+    --em2-text-secondary: #64716b;
+    --em2-text-muted: #87918b;
+    --em2-border: #e5eae7;
+    --em2-success: #15803d;
+    --em2-success-soft: #dcfce7;
+    --em2-warning: #b7791f;
+    --em2-warning-soft: #fef3c7;
+    --em2-danger: #dc2626;
+    --em2-danger-soft: #fee2e2;
+    --em2-info: #2563eb;
+    --em2-info-soft: #dbeafe;
+
+    --em2-space-1: 4px;
+    --em2-space-2: 8px;
+    --em2-space-3: 12px;
+    --em2-space-4: 16px;
+    --em2-space-5: 20px;
+    --em2-space-6: 24px;
+
+    --em2-radius-sm: 6px;
+    --em2-radius-md: 10px;
+    --em2-radius-lg: 14px;
+    --em2-radius-full: 999px;
+
+    --em2-shadow-sm: 0 1px 3px rgba(24, 34, 30, 0.05);
+    --em2-shadow-md: 0 4px 12px rgba(24, 34, 30, 0.08);
+
+    --em2-transition-fast: 150ms ease;
+    --em2-transition-normal: 220ms ease;
+
+    --em2-breakpoint-mobile: 480px;
+    --em2-breakpoint-tablet: 768px;
+    --em2-breakpoint-desktop: 1024px;
+    --em2-breakpoint-wide: 1280px;
+}
+
+.em-card {
+    background: var(--em2-surface);
+    border: 1px solid var(--em2-border);
+    border-radius: var(--em2-radius-md);
+    box-shadow: var(--em2-shadow-sm);
+}
+
+.em-card-hover {
+    transition:
+        box-shadow var(--em2-transition-normal),
+        border-color var(--em2-transition-normal),
+        transform var(--em2-transition-normal);
+}
+
+.em-card-hover:hover {
+    border-color: #ccd9d2;
+    box-shadow: var(--em2-shadow-md);
+    transform: translateY(-1px);
+}
+
+.em-button {
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--em2-space-2);
+    padding: 9px 16px;
+    border: 1px solid transparent;
+    border-radius: var(--em2-radius-md);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    transition:
+        background var(--em2-transition-fast),
+        border-color var(--em2-transition-fast),
+        color var(--em2-transition-fast),
+        transform var(--em2-transition-fast);
+}
+
+.em-button:active {
+    transform: scale(0.98);
+}
+
+.em-button-primary {
+    border-color: var(--em2-primary);
+    background: var(--em2-primary);
+    color: #ffffff;
+}
+
+.em-button-primary:hover {
+    border-color: var(--em2-primary-dark);
+    background: var(--em2-primary-dark);
+}
+
+.em-button-secondary {
+    border-color: var(--em2-border);
+    background: var(--em2-surface);
+    color: var(--em2-text);
+}
+
+.em-button-secondary:hover {
+    border-color: #cbd7d1;
+    background: var(--em2-surface-muted);
+}
+
+.em-button-danger {
+    border-color: var(--em2-danger-soft);
+    background: var(--em2-danger-soft);
+    color: var(--em2-danger);
+}
+
+.em-button-icon {
+    width: 42px;
+    padding: 0;
+}
+
+.em-badge {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 22px;
+    padding: 3px 8px;
+    border-radius: var(--em2-radius-full);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.em-badge-success {
+    background: var(--em2-success-soft);
+    color: var(--em2-success);
+}
+
+.em-badge-warning {
+    background: var(--em2-warning-soft);
+    color: var(--em2-warning);
+}
+
+.em-badge-danger {
+    background: var(--em2-danger-soft);
+    color: var(--em2-danger);
+}
+
+.em-badge-info {
+    background: var(--em2-info-soft);
+    color: var(--em2-info);
+}
+
+.em-badge-neutral {
+    background: var(--em2-surface-muted);
+    color: var(--em2-text-secondary);
+}
+
+.em-empty-state {
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--em2-space-2);
+    padding: var(--em2-space-6);
+    text-align: center;
+    color: var(--em2-text-secondary);
+}
+
+.em-empty-state h2,
+.em-empty-state h3,
+.em-empty-state p {
+    margin: 0;
+}
+
+.em-empty-state h2,
+.em-empty-state h3 {
+    color: var(--em2-text);
+    font-size: 16px;
+}
+
+.em-skeleton {
+    overflow: hidden;
+    position: relative;
+    background: #edf2ef;
+    border-radius: var(--em2-radius-sm);
+}
+
+.em-skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+    animation: em-skeleton-shimmer 1.25s ease-in-out infinite;
+}
+
+@keyframes em-skeleton-shimmer {
+    to {
+        transform: translateX(100%);
+    }
+}
+
+/* =========================================
+   NEW POST CARD TREATMENT
+   Entrance animation wrapper, hover lift,
+   subtle tilt, layered depth, emerald glow,
+   and swipe-friendly transitions.
+========================================= */
+
+.em-newpost {
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+.em-newpost-motion,
+.em-newpost {
+    will-change: transform, opacity;
+}
+
+.em-newpost-tilt {
+    position: relative;
+    min-width: 0;
+    transform:
+        perspective(950px)
+        rotateX(var(--em-tilt-x, 0deg))
+        rotateY(var(--em-tilt-y, 0deg))
+        translateY(var(--em-tilt-lift, 0px));
+    transition:
+        transform var(--em2-transition-normal),
+        box-shadow var(--em2-transition-normal);
+    touch-action: pan-y;
+}
+
+/* Hover lift with layered depth shadow. */
+.em-newpost-tilt:hover {
+    --em-tilt-lift: -4px;
+    box-shadow:
+        0 18px 40px rgba(8, 127, 91, 0.16),
+        0 4px 12px rgba(24, 34, 30, 0.10),
+        0 0 0 1px rgba(8, 127, 91, 0.10);
+}
+
+/* Items inside the 48-hour newness window carry an emerald glow. */
+.em-newpost-tilt.is-new {
+    box-shadow:
+        0 20px 44px rgba(8, 127, 91, 0.20),
+        0 0 24px rgba(45, 212, 191, 0.18),
+        0 0 0 1px rgba(8, 127, 91, 0.14);
+}
+
+.em-newpost-tilt.is-new:hover {
+    box-shadow:
+        0 24px 48px rgba(8, 127, 91, 0.24),
+        0 0 30px rgba(45, 212, 191, 0.22),
+        0 0 0 1px rgba(8, 127, 91, 0.16);
+}
+
+/* Card content keeps smooth, swipe-friendly transitions only. */
+.em-newpost-tilt > * {
+    transition:
+        box-shadow var(--em2-transition-normal),
+        border-color var(--em2-transition-normal);
+}
+
+/* Temporary NEW badge pinned over the wrapped card. */
+.em-newpost-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 6;
+    display: inline-flex;
+    align-items: center;
+    min-height: 22px;
+    padding: 3px 9px;
+    border-radius: var(--em2-radius-full);
+    background: linear-gradient(135deg, #087f5b, #10b981);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    pointer-events: none;
+    box-shadow:
+        0 6px 16px rgba(8, 127, 91, 0.35),
+        0 0 12px rgba(45, 212, 191, 0.30);
+}
+
+/* Product stack: keep the fixed stack sizing through the wrapper chain. */
+.product-stack-item .em-newpost,
+.product-stack-item .em-newpost > .em-newpost-tilt {
+    width: 100%;
+    height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .em-card-hover,
+    .em-button,
+    .em-skeleton::after,
+    .em-newpost,
+    .em-newpost-tilt,
+    .em-newpost-tilt > *,
+    .em-newpost-badge {
+        transition-duration: 0.01ms !important;
+        animation: none !important;
+        transform: none !important;
+        box-shadow: var(--em2-shadow-sm) !important;
+    }
+}
+
+/* =========================================
+   EMERALD TOKEN GLOBAL APPLICATION
+   Task 13.1 — apply tokens to global selectors
+========================================= */
+
+body {
+    background-color: var(--color-bg-warm);
+    color: var(--color-text-main);
+}
+
+/* Card surfaces */
+.em-card {
+    background: var(--color-surface);
+    box-shadow: 0 2px 10px var(--color-shadow-soft);
+}
+
+/* Primary buttons */
+.em-button-primary {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.em-button-primary:hover {
+    background: var(--color-primary-mid);
+    border-color: var(--color-primary-mid);
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--color-text-main);
+}
+
+/* Secondary text */
+small,
+.text-secondary,
+p.secondary {
+    color: var(--color-text-secondary);
+}

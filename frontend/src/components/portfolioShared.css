@@ -1,0 +1,75 @@
+/* Shared portfolio presentation classes: status chips, progress bars, blocks. */
+
+.portfolio-status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: capitalize;
+    background: #eef1ef;
+    color: #56605b;
+}
+
+.portfolio-status-chip.status-planning {
+    background: #eceff1;
+    color: #5f6b73;
+}
+
+.portfolio-status-chip.status-in_progress {
+    background: #e3edfb;
+    color: #1d4fd7;
+}
+
+.portfolio-status-chip.status-completed {
+    background: #dcf5e9;
+    color: #046c4e;
+}
+
+.portfolio-status-chip.status-archived {
+    background: #f0f0ef;
+    color: #8a9490;
+}
+
+.portfolio-progress-bar {
+    position: relative;
+    height: 8px;
+    border-radius: 999px;
+    background: #edf5f0;
+    overflow: hidden;
+}
+
+.portfolio-progress-bar > span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #087f5b, #2fbf8f);
+}
+
+.portfolio-section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.portfolio-section-heading span {
+    color: #64716b;
+    font-size: 11px;
+}
+
+.portfolio-section-heading strong {
+    color: #17231e;
+    font-size: 16px;
+}
+
+.portfolio-block {
+    padding: 16px;
+    border: 1px solid #dde7e1;
+    border-radius: 14px;
+    background: #fff;
+}

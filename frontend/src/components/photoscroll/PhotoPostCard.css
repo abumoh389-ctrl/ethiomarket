@@ -1,0 +1,238 @@
+.photo-post-card-wrap {
+  width: 100%;
+}
+
+.photo-post-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--em2-space-3);
+  padding: var(--em2-space-4);
+  border-radius: var(--em2-radius-lg);
+  background: var(--color-surface);
+}
+
+.photo-post-card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--em2-space-3);
+}
+
+.photo-post-card-identity {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.photo-post-card-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text-main);
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.photo-post-card-username {
+  font-size: 12px;
+  color: var(--color-primary-dark);
+  text-decoration: none;
+}
+
+.photo-post-card-time {
+  font-size: 11px;
+  color: var(--em2-text-muted);
+}
+
+.photo-post-card-media.single,
+.photo-post-card-media.pair,
+.photo-post-card-media.carousel {
+  position: relative;
+  display: grid;
+  gap: var(--em2-space-2);
+  border-radius: var(--em2-radius-md);
+  overflow: hidden;
+}
+
+.photo-post-card-media.single {
+  grid-template-columns: 1fr;
+}
+
+.photo-post-card-media.single img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.photo-post-card-media.pair {
+  grid-template-columns: 1fr 1fr;
+}
+
+.photo-post-card-media.pair button {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: zoom-in;
+}
+
+.photo-post-card-media.pair img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.photo-post-card-media.carousel {
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+}
+
+.photo-post-carousel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--em2-space-2);
+}
+
+.photo-post-carousel-grid button {
+  padding: 0;
+  border: 2px solid transparent;
+  background: none;
+  cursor: zoom-in;
+  opacity: 0.55;
+  transition: opacity var(--em2-transition-fast),
+    border-color var(--em2-transition-fast);
+}
+
+.photo-post-carousel-grid button.active {
+  border-color: var(--color-primary);
+  opacity: 1;
+}
+
+.photo-post-carousel-grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--em2-radius-sm);
+}
+
+.photo-post-carousel-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--em2-border);
+  border-radius: var(--em2-radius-full);
+  background: var(--em2-surface);
+  color: var(--color-primary-dark);
+  cursor: pointer;
+}
+
+.photo-post-carousel-counter {
+  position: absolute;
+  bottom: var(--em2-space-2);
+  right: var(--em2-space-2);
+  padding: 2px 8px;
+  border-radius: var(--em2-radius-full);
+  background: rgba(24, 34, 30, 0.6);
+  color: #ffffff;
+  font-size: 11px;
+}
+
+.photo-post-card-caption p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text-main);
+  overflow-wrap: anywhere;
+}
+
+.photo-post-card-caption button {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: var(--color-primary-dark);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.photo-post-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--em2-space-2);
+}
+
+.photo-post-card-hashtag {
+  padding: 3px 8px;
+  border-radius: var(--em2-radius-full);
+  background: var(--em2-primary-soft);
+  color: var(--color-primary-dark);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.photo-post-card-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--em2-space-2);
+  border-top: 1px solid var(--em2-border);
+  padding-top: var(--em2-space-3);
+}
+
+.photo-post-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.photo-post-action.like.active {
+  color: #d63b3b;
+}
+
+.photo-post-action.repost.active,
+.photo-post-action.save.active {
+  color: var(--color-primary-dark);
+}
+
+.photo-post-action:hover,
+.photo-post-action:focus-visible {
+  color: var(--color-primary-dark);
+}
+
+.photo-post-card-actions .recommendation-feedback {
+  margin-left: auto;
+}
+
+@media (max-width: 768px) {
+  .photo-post-carousel-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .photo-post-card-actions {
+    flex-wrap: wrap;
+  }
+
+  .photo-post-card-media.pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-post-carousel-grid button,
+  .photo-post-action {
+    transition: none !important;
+  }
+}

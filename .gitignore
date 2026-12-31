@@ -1,0 +1,56 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+**/!.env.example
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+build/
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local and temporary files
+.DS_Store
+Thumbs.db
+*.tmp
+*.temp
+
+# Editor and operating system
+.vscode/
+.idea/
+
+# Runtime files
+*.pid
+*.seed
+
+/NUL
+/C:tmpfiles.txt
+/.kiro_src_list.txt
+# Local AI editor configuration
+.kiro/
+
+# Temporary files
+/C:*tmpfiles.txt
+/NUL
+
+cat >> .gitignore <<'EOF'
+
+# Temporary and test output files
+/C*tmpfiles.txt
+frontend/npm-install.txt
+frontend/test-output.txt
+frontend/test-results.txt
+frontend/vitest-all.txt
+frontend/vitest-simple.txt
+EOF

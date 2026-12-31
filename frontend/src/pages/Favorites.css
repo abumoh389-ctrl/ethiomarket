@@ -1,0 +1,116 @@
+
+/* =====================================
+   FAVORITES PAGE
+===================================== */
+
+.favorites-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 25px;
+  min-height: 80vh;
+  color: #1f2937;
+}
+
+/* HEADER */
+
+.favorites-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.favorites-header h2 {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 7px;
+}
+
+.favorites-header p {
+  color: #6b7280;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* TABS */
+
+.favorites-tabs {
+  display: flex;
+  gap: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 30px;
+}
+
+.favorites-tabs button {
+  border: none;
+  background: transparent;
+  padding: 13px 18px;
+  color: #6b7280;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: 0.2s ease;
+}
+
+.favorites-tabs button:hover {
+  color: #15803d;
+}
+
+.favorites-tabs button.active {
+  color: #15803d;
+  border-bottom-color: #15803d;
+}
+
+/* EMPTY STATE */
+
+.favorites-content {
+  min-height: 350px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 30px;
+}
+
+.favorites-content svg {
+  color: #9ca3af;
+  margin-bottom: 15px;
+}
+
+.favorites-content h3 {
+  font-size: 19px;
+  margin: 0 0 8px;
+}
+
+.favorites-content p {
+  color: #6b7280;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+  .favorites-page {
+    padding: 16px;
+  }
+
+  .favorites-header h2 {
+    font-size: 22px;
+  }
+
+  .favorites-tabs {
+    gap: 3px;
+  }
+
+  .favorites-tabs button {
+    padding: 12px 10px;
+    font-size: 13px;
+  }
+}

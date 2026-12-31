@@ -1,0 +1,73 @@
+/* ============================================================================
+   PREVIEW DAILY JOB CARD STYLES
+   Compact card with status badge
+   ============================================================================ */
+
+.preview-job-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: box-shadow var(--transition-normal);
+    max-width: 420px;
+    width: 100%;
+}
+
+.preview-job-card:hover { box-shadow: var(--shadow-sm); }
+
+/* JOB HEADER */
+.preview-job-header {
+    display: flex; justify-content: space-between; align-items: center; padding: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-bg-secondary);
+}
+
+.preview-job-avatar {
+    width: 24px; height: 24px; border-radius: var(--radius-full); background: var(--color-primary); color: var(--color-surface);
+    display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;
+}
+
+.preview-job-employer { font-size: 13px; }
+
+.preview-job-employer strong { color: var(--color-text-main); }
+
+.preview-job-employer small { color: var(--color-text-secondary); font-size: 11px; }
+
+.preview-job-status {
+    padding: 2px 8px; border-radius: var(--radius-full); font-size: 10px; font-weight: 700;
+    text-transform: uppercase;
+}
+
+.preview-job-status.open { background: var(--em2-success-soft); color: var(--em2-success); }
+
+.preview-job-status.closed { background: var(--em2-danger-soft); color: var(--em2-danger); }
+
+/* JOB TITLE & DESCRIPTION */
+.preview-job-title { font-size: 15px; font-weight: 600; color: var(--color-text-main); margin: var(--space-2) 0; }
+
+.preview-job-desc { font-size: 13px; color: var(--color-text-secondary); margin: 0 var(--space-3) var(--space-2); line-height: 1.4; }
+
+/* JOB INFO ROWS */
+.preview-job-info { padding: 0 var(--space-3) var(--space-3); font-size: 12px; color: var(--color-text-secondary); display: flex; gap: var(--space-12); flex-wrap: wrap; }
+
+.preview-job-info span { display: flex; align-items: center; gap: 4px; }
+
+.preview-job-actions { padding: 0 var(--space-3) var(--space-3); display: flex; justify-content: flex-end; gap: var(--space-2); }
+
+.preview-job-view,
+.preview-job-contact { background: transparent; border: none; padding: 0; cursor: pointer; color: var(--color-primary); font-size: 12px; display: flex; align-items: center; gap: 4px; }
+
+.preview-job-view:hover,
+.preview-job-contact:hover { color: var(--color-primary-dark); }
+
+/* ============================================================================
+   RESPONSIVE
+   ============================================================================ */
+
+@media (max-width: 768px) {
+    .preview-job-card { max-width: 100%; }
+    .preview-job-header { padding: var(--space-2); }
+    .preview-job-title { font-size: 14px; }
+    .preview-job-desc { font-size: 12px; }
+    .preview-job-info { font-size: 11px; }
+}

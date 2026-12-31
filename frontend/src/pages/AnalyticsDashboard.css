@@ -1,0 +1,336 @@
+.analytics-page {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+}
+
+.analytics-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: 800;
+    color: #087f5b;
+    margin-bottom: 20px;
+}
+
+/* ============================================================
+   Summary grid
+============================================================ */
+
+.analytics-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.analytics-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid #e1e8e4;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.analytics-summary-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #eaf5f0;
+    color: #087f5b;
+    flex: 0 0 auto;
+}
+
+.analytics-summary-label {
+    font-size: 11px;
+    color: #64716b;
+    margin: 0 0 2px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.analytics-summary-value {
+    font-size: 22px;
+    color: #1a2820;
+}
+
+/* ============================================================
+   Chart
+============================================================ */
+
+.analytics-chart-section {
+    padding: 20px;
+    border: 1px solid #e1e8e4;
+    border-radius: 12px;
+    background: #fff;
+    margin-bottom: 20px;
+}
+
+.analytics-chart-section h2,
+.analytics-items-section h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a2820;
+    margin: 0 0 14px;
+}
+
+.analytics-empty {
+    color: #64716b;
+    font-size: 13px;
+    padding: 16px 0;
+}
+
+/* ============================================================
+   Per-item list
+============================================================ */
+
+.analytics-items-section {
+    padding: 20px;
+    border: 1px solid #e1e8e4;
+    border-radius: 12px;
+    background: #fff;
+    margin-bottom: 16px;
+}
+
+.analytics-items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.analytics-item-header,
+.analytics-item-row {
+    display: grid;
+    grid-template-columns: 1fr 100px 90px 90px;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 4px;
+    font-size: 13px;
+}
+
+.analytics-item-header {
+    font-weight: 700;
+    color: #64716b;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid #eef2f0;
+}
+
+.analytics-item-row {
+    border-bottom: 1px solid #f3f7f5;
+    color: #34453d;
+}
+
+.analytics-item-row:last-child {
+    border-bottom: none;
+}
+
+.analytics-item-label {
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.analytics-item-type {
+    color: #087f5b;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #eaf5f0;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.analytics-item-stat {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #34453d;
+}
+
+/* ============================================================
+   Migration / loading states
+============================================================ */
+
+.analytics-migration-state {
+    min-height: 300px;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    text-align: center;
+    gap: 10px;
+    color: #64716b;
+    padding: 24px;
+    border: 1px solid #e1e8e4;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.analytics-migration-state h2 {
+    font-size: 17px;
+    color: #1a2820;
+    margin: 0;
+}
+
+.analytics-migration-state p {
+    max-width: 480px;
+    font-size: 14px;
+}
+
+.analytics-loading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #64716b;
+    padding: 20px 0;
+    font-size: 13px;
+}
+
+.analytics-migration-note {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #a0afa7;
+    margin-bottom: 10px;
+}
+
+/* ============================================================
+   PhotoScroll creator analytics section
+============================================================ */
+
+.analytics-photo-creator {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.analytics-photo-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.analytics-photo-heading h2,
+.analytics-photo-heading h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a2820;
+    margin: 0;
+}
+
+.analytics-photo-heading h3 {
+    font-size: 13px;
+    color: #64716b;
+}
+
+.analytics-photo-filters {
+    display: flex;
+    gap: 12px;
+}
+
+.analytics-photo-filters label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #64716b;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.analytics-photo-filters input {
+    padding: 7px 10px;
+    border: 1px solid #e1e8e4;
+    border-radius: 8px;
+    background: #fff;
+    color: #1a2820;
+    font: inherit;
+    font-size: 13px;
+}
+
+/* ============================================================
+   Type key
+============================================================ */
+
+.analytics-type-key {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: #64716b;
+    padding: 10px 4px;
+}
+
+.analytics-type-key span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* ============================================================
+   Spinner
+============================================================ */
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.spin {
+    animation: spin 1s linear infinite;
+}
+
+/* ============================================================
+   Migration note inline
+============================================================ */
+
+.migration-note {
+    font-size: 10px;
+    color: #a0afa7;
+    font-weight: normal;
+}
+
+/* ============================================================
+   Responsive
+============================================================ */
+
+@media (max-width: 700px) {
+    .analytics-summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .analytics-item-header,
+    .analytics-item-row {
+        grid-template-columns: 1fr 80px 70px 70px;
+    }
+}
+
+@media (max-width: 480px) {
+    .analytics-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-item-header,
+    .analytics-item-row {
+        grid-template-columns: 1fr 70px;
+    }
+
+    .analytics-item-header span:nth-child(3),
+    .analytics-item-header span:nth-child(4),
+    .analytics-item-row .analytics-item-stat:last-child {
+        display: none;
+    }
+}

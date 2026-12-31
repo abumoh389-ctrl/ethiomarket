@@ -1,0 +1,1199 @@
+
+/* =========================================================
+   ETHIOMARKET — WORKER SERVICE & PORTFOLIO CAROUSELS
+   Responsive • Smooth • Modern • Mobile-first
+   Existing class names and component structure preserved
+========================================================= */
+
+:root {
+    --worker-green: #087f5b;
+    --worker-green-dark: #066347;
+    --worker-green-soft: #edf7f1;
+    --worker-border: #dce9e0;
+    --worker-text: #19382a;
+    --worker-muted: #718078;
+    --worker-shadow: 0 8px 24px rgba(15, 45, 30, 0.09);
+    --worker-shadow-hover: 0 14px 34px rgba(15, 45, 30, 0.15);
+    --worker-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================================
+   1. WORKER SERVICE STACK CAROUSEL
+========================================================= */
+
+.worker-stack-carousel {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0 0 26px;
+    isolation: isolate;
+}
+
+.worker-stack-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    min-width: 0;
+    isolation: isolate;
+    overflow: visible;
+    touch-action: pan-y;
+}
+
+/* All service cards share the same stage. */
+.worker-stack-card {
+    grid-area: 1 / 1;
+    position: absolute;
+    top: 0;
+    left: 6%;
+    width: 88%;
+    min-width: 0;
+    height: 100%;
+    border-radius: 17px;
+    transform-style: flat;
+    backface-visibility: hidden;
+    transition:
+        transform 500ms var(--worker-ease),
+        opacity 450ms ease,
+        filter 450ms ease,
+        box-shadow 450ms ease;
+    will-change: transform, opacity;
+}
+
+/* Front service card controls stage height. */
+.worker-stack-card--front {
+    position: relative;
+    top: auto;
+    left: auto;
+    z-index: 3;
+    width: 88%;
+    height: auto;
+    min-width: 0;
+    margin: 0 auto;
+    opacity: 1;
+    filter: none;
+    transform: translateX(0) scale(1);
+    pointer-events: auto;
+    box-shadow: var(--worker-shadow);
+}
+
+/* Inner worker card. */
+.worker-stack-card .worker-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: auto;
+    margin: 0;
+    box-sizing: border-box;
+    border: 1px solid var(--worker-border);
+    border-radius: 17px;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+/* Previous service: left preview. */
+.worker-stack-card--previous {
+    z-index: 1;
+    opacity: 0.68;
+    filter: brightness(0.96) saturate(0.85);
+    pointer-events: none;
+    user-select: none;
+    transform: translateX(-17%) scale(0.90);
+    transform-origin: right center;
+}
+
+/* Next service: right preview. */
+.worker-stack-card--next {
+    z-index: 2;
+    opacity: 0.80;
+    filter: brightness(0.97) saturate(0.90);
+    pointer-events: none;
+    user-select: none;
+    transform: translateX(17%) scale(0.90);
+    transform-origin: left center;
+}
+
+/* Preview cards cannot receive clicks. */
+.worker-stack-card--previous .worker-card,
+.worker-stack-card--next .worker-card {
+    pointer-events: none;
+    user-select: none;
+    overflow: hidden;
+}
+
+.worker-stack-card--previous img,
+.worker-stack-card--next img {
+    pointer-events: none;
+}
+
+/* Preview labels. */
+.worker-stack-card .worker-peek-label {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    margin-top: 8px;
+    padding: 6px 11px;
+    border: 1px solid rgba(8, 127, 91, 0.12);
+    border-radius: 30px;
+    background: var(--worker-green-soft);
+    color: var(--worker-green);
+    font-size: 11px;
+    font-weight: 750;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   2. WORKER STACK CONTROLS
+========================================================= */
+
+.worker-stack-controls {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    padding: 16px 5px 3px;
+}
+
+.worker-stack-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--worker-border);
+    border-radius: 50%;
+    background: #ffffff;
+    color: var(--worker-green);
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(15, 45, 30, 0.06);
+    transition:
+        background 220ms ease,
+        color 220ms ease,
+        border-color 220ms ease,
+        transform 220ms ease,
+        box-shadow 220ms ease;
+}
+
+.worker-stack-arrow:hover {
+    color: #ffffff;
+    background: var(--worker-green);
+    border-color: var(--worker-green);
+    transform: scale(1.08);
+    box-shadow: 0 5px 14px rgba(8, 127, 91, 0.22);
+}
+
+.worker-stack-arrow:active {
+    transform: scale(0.94);
+}
+
+.worker-stack-arrow:focus-visible,
+.worker-stack-dots button:focus-visible,
+.worker-work-arrow:focus-visible,
+.worker-work-dot:focus-visible,
+.worker-work-slide:focus-visible,
+.worker-work-close:focus-visible,
+.worker-work-lightbox-arrow:focus-visible {
+    outline: 3px solid rgba(8, 127, 91, 0.35);
+    outline-offset: 3px;
+}
+
+.worker-stack-indicators {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    color: var(--worker-muted);
+    font-size: 12px;
+}
+
+.worker-stack-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    max-width: 100%;
+}
+
+.worker-stack-dots button {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 20px;
+    background: #cbd8cf;
+    cursor: pointer;
+    transition:
+        width 280ms var(--worker-ease),
+        background 220ms ease,
+        transform 220ms ease;
+}
+
+.worker-stack-dots button:hover {
+    transform: scale(1.2);
+    background: #79b49b;
+}
+
+.worker-stack-dots button.active {
+    width: 25px;
+    background: var(--worker-green);
+}
+
+.worker-stack-count {
+    padding-top: 2px;
+    color: var(--worker-muted);
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* =========================================================
+   3. WORKER CARD CONTENT FIXES
+========================================================= */
+
+.worker-card,
+.worker-card * {
+    box-sizing: border-box;
+}
+
+.worker-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.worker-card .listing-content {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    padding: 16px;
+    overflow-wrap: anywhere;
+}
+
+.worker-card .listing-title,
+.worker-card .worker-service-title,
+.worker-card .listing-location,
+.worker-card .worker-experience,
+.worker-card .worker-description,
+.worker-card .worker-contact-privacy {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.worker-card .listing-title,
+.worker-card .worker-service-title {
+    color: var(--worker-text);
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+.worker-card .worker-service-title,
+.worker-card .listing-location,
+.worker-card .worker-experience,
+.worker-card .worker-contact-privacy {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+}
+
+.worker-card .worker-service-title svg,
+.worker-card .listing-location svg,
+.worker-card .worker-experience svg,
+.worker-card .worker-contact-privacy svg {
+    flex: 0 0 auto;
+    margin-top: 2px;
+    color: var(--worker-green);
+}
+
+/* Skills wrap instead of overflowing. */
+.worker-card .worker-skills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.worker-card .worker-skills span {
+    display: inline-flex;
+    flex: 0 1 auto;
+    align-items: center;
+    max-width: 100%;
+    min-width: 0;
+    padding: 6px 11px;
+    border: 1px solid rgba(8, 127, 91, 0.10);
+    border-radius: 30px;
+    background: var(--worker-green-soft);
+    color: var(--worker-green);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+}
+
+/* Description. */
+.worker-card .worker-description {
+    width: 100%;
+    min-width: 0;
+}
+
+.worker-card .worker-description h4 {
+    margin: 0 0 6px;
+    color: var(--worker-text);
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.worker-card .worker-description p {
+    margin: 0;
+    color: var(--worker-muted);
+    font-size: 13px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+/* Worker name. */
+.worker-card .worker-name {
+    color: #344b3e;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Price. */
+.worker-card .listing-price,
+.worker-card .worker-price {
+    color: var(--worker-green);
+    font-size: clamp(19px, 2.5vw, 23px);
+    font-weight: 850;
+    line-height: 1.3;
+}
+
+.worker-card .worker-price-unit {
+    color: var(--worker-muted);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Availability. */
+.worker-card .worker-availability {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 7px;
+    max-width: 100%;
+    padding: 7px 11px;
+    border: 1px solid rgba(8, 127, 91, 0.12);
+    border-radius: 30px;
+    background: #eaf7ef;
+    color: var(--worker-green);
+    font-size: 11px;
+    font-weight: 750;
+}
+
+/* Contact privacy. */
+.worker-card .worker-contact-privacy {
+    padding: 11px 13px;
+    border: 1px solid #e8eee9;
+    border-radius: 12px;
+    background: #f7faf8;
+    color: #65746a;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Worker image. */
+.worker-card .worker-image {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    background: #edf4ef;
+}
+
+.worker-card .worker-image-button {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+}
+
+.worker-card .worker-image img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    object-fit: cover;
+    transition: transform 450ms var(--worker-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .worker-card .worker-image-button:hover img {
+        transform: scale(1.035);
+    }
+}
+
+/* =========================================================
+   4. WORKER PORTFOLIO CAROUSEL
+========================================================= */
+
+.worker-work-carousel {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 20px 0;
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid var(--worker-border);
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(15, 45, 30, 0.045);
+    overflow: hidden;
+}
+
+.worker-work-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.worker-work-heading h3 {
+    margin: 0 0 5px;
+    color: var(--worker-text);
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.worker-work-heading p {
+    margin: 0;
+    color: var(--worker-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.worker-work-counter {
+    flex: 0 0 auto;
+    padding: 6px 10px;
+    color: var(--worker-green);
+    background: var(--worker-green-soft);
+    border: 1px solid rgba(8, 127, 91, 0.10);
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+/* Image stage. */
+.worker-work-stage {
+    position: relative;
+    width: 100%;
+    height: 270px;
+    min-width: 0;
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
+    border-radius: 15px;
+    background: #edf4ef;
+}
+
+/* Portfolio slides. */
+.worker-work-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 86%;
+    height: 100%;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 15px;
+    background: #e8f1eb;
+    text-align: left;
+    transition:
+        transform 500ms var(--worker-ease),
+        opacity 450ms ease,
+        filter 450ms ease,
+        box-shadow 450ms ease;
+    will-change: transform, opacity;
+}
+
+/* Current image. */
+.worker-work-slide--front {
+    z-index: 3;
+    opacity: 1;
+    filter: none;
+    pointer-events: auto;
+    cursor: zoom-in;
+    transform: translateX(0) scale(1);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+}
+
+/* Previous image. */
+.worker-work-slide--back {
+    z-index: 1;
+    opacity: 0.78;
+    filter: brightness(0.90);
+    pointer-events: auto;
+    cursor: pointer;
+    transform: translateX(16%) scale(0.87);
+}
+
+/* Image itself. */
+.worker-work-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    user-select: none;
+    pointer-events: none;
+    transition: transform 500ms var(--worker-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .worker-work-slide--front:hover img {
+        transform: scale(1.025);
+    }
+}
+
+/* Completed and in-progress labels. */
+.worker-work-label {
+    position: absolute;
+    top: 11px;
+    left: 11px;
+    z-index: 3;
+    max-width: calc(100% - 22px);
+    padding: 7px 11px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 30px;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 750;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+.worker-work-label.completed {
+    background: var(--worker-green);
+}
+
+.worker-work-label.in-progress {
+    background: #c47b12;
+}
+
+/* Image hint. */
+.worker-work-image-hint {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 34px 13px 13px;
+    color: #ffffff;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
+    font-size: 12px;
+    text-align: right;
+    opacity: 0;
+    transition: opacity 250ms ease;
+}
+
+.worker-work-slide--front:hover .worker-work-image-hint,
+.worker-work-slide--front:focus-visible .worker-work-image-hint {
+    opacity: 1;
+}
+
+/* Portfolio arrows. */
+.worker-work-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 50%;
+    background: rgba(15, 37, 27, 0.78);
+    color: #ffffff;
+    font-size: 25px;
+    cursor: pointer;
+    transform: translateY(-50%);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition:
+        background 220ms ease,
+        transform 220ms ease,
+        box-shadow 220ms ease;
+}
+
+.worker-work-arrow.left {
+    left: 10px;
+}
+
+.worker-work-arrow.right {
+    right: 10px;
+}
+
+.worker-work-arrow:hover {
+    background: var(--worker-green);
+    transform: translateY(-50%) scale(1.08);
+    box-shadow: 0 5px 14px rgba(8, 127, 91, 0.25);
+}
+
+/* Portfolio footer. */
+.worker-work-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 15px;
+}
+
+.worker-work-dots {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.worker-work-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 20px;
+    background: #cbd8cf;
+    cursor: pointer;
+    transition:
+        width 280ms var(--worker-ease),
+        background 220ms ease,
+        transform 220ms ease;
+}
+
+.worker-work-dot:hover {
+    transform: scale(1.2);
+}
+
+.worker-work-dot.active {
+    width: 24px;
+    background: var(--worker-green);
+}
+
+.worker-work-current-label {
+    color: #52635a;
+    font-size: 12px;
+    font-weight: 650;
+    text-align: right;
+}
+
+/* =========================================================
+   5. PORTFOLIO LOADING AND EMPTY STATES
+========================================================= */
+
+.worker-work-loading {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    margin: 16px 0;
+    color: var(--worker-muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+.worker-work-loading-image {
+    height: 230px;
+    border: 1px solid var(--worker-border);
+    border-radius: 15px;
+    background: linear-gradient(
+        100deg,
+        #edf1ee 20%,
+        #f7f9f7 40%,
+        #edf1ee 60%
+    );
+    background-size: 200% 100%;
+    animation: worker-work-shimmer 1.5s infinite linear;
+}
+
+@keyframes worker-work-shimmer {
+    to {
+        background-position: -200% 0;
+    }
+}
+
+.worker-work-empty,
+.worker-work-error {
+    margin: 14px 0;
+    padding: 16px;
+    border: 1px solid var(--worker-border);
+    border-radius: 14px;
+    background: #f8faf8;
+    color: var(--worker-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.worker-work-empty strong {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--worker-text);
+    font-weight: 750;
+}
+
+.worker-work-error {
+    color: #b42318;
+    background: #fff5f4;
+    border-color: #f5d0cc;
+}
+
+/* =========================================================
+   6. FULL-SCREEN PORTFOLIO IMAGE VIEWER
+========================================================= */
+
+.worker-work-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 55px;
+    background: rgba(0, 0, 0, 0.95);
+    box-sizing: border-box;
+    backdrop-filter: blur(5px);
+}
+
+.worker-work-lightbox-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+}
+
+.worker-work-lightbox-content img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100% - 40px);
+    object-fit: contain;
+    border-radius: 9px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.worker-work-lightbox-caption {
+    padding-top: 13px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 650;
+    text-align: center;
+}
+
+.worker-work-close,
+.worker-work-lightbox-arrow {
+    position: absolute;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    cursor: pointer;
+    transition:
+        background 220ms ease,
+        transform 220ms ease;
+}
+
+.worker-work-close {
+    top: 15px;
+    right: 17px;
+    font-size: 28px;
+}
+
+.worker-work-lightbox-arrow {
+    top: 50%;
+    font-size: 27px;
+    transform: translateY(-50%);
+}
+
+.worker-work-lightbox-arrow.left {
+    left: 13px;
+}
+
+.worker-work-lightbox-arrow.right {
+    right: 13px;
+}
+
+.worker-work-close:hover,
+.worker-work-lightbox-arrow:hover {
+    background: var(--worker-green);
+}
+
+.worker-work-close:active {
+    transform: scale(0.94);
+}
+
+/* =========================================================
+   7. LARGE TABLETS AND SMALL LAPTOPS
+========================================================= */
+
+@media (min-width: 901px) {
+    .worker-stack-card--previous {
+        transform: translateX(-18%) scale(0.89);
+    }
+
+    .worker-stack-card--next {
+        transform: translateX(18%) scale(0.89);
+    }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+    .worker-stack-card--previous {
+        transform: translateX(-15%) scale(0.91);
+    }
+
+    .worker-stack-card--next {
+        transform: translateX(15%) scale(0.91);
+    }
+
+    .worker-work-stage {
+        height: 245px;
+    }
+
+    .worker-work-slide {
+        width: 88%;
+    }
+
+    .worker-work-slide--back {
+        transform: translateX(13%) scale(0.89);
+    }
+}
+
+/* =========================================================
+   8. MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+    .worker-stack-carousel {
+        margin-bottom: 21px;
+    }
+
+    .worker-stack-card {
+        left: 5%;
+        width: 90%;
+    }
+
+    .worker-stack-card--front {
+        width: 90%;
+    }
+
+    .worker-stack-card--previous {
+        transform: translateX(-11%) scale(0.92);
+    }
+
+    .worker-stack-card--next {
+        transform: translateX(11%) scale(0.92);
+    }
+
+    .worker-stack-controls {
+        gap: 8px;
+        padding-top: 12px;
+    }
+
+    .worker-stack-arrow {
+        flex-basis: 35px;
+        width: 35px;
+        height: 35px;
+        font-size: 22px;
+    }
+
+    .worker-stack-indicators {
+        gap: 6px;
+        font-size: 11px;
+    }
+
+    .worker-stack-count {
+        font-size: 10px;
+    }
+
+    .worker-card .listing-content {
+        gap: 11px;
+        padding: 14px;
+    }
+
+    .worker-work-carousel {
+        margin: 15px 0;
+        padding: 12px;
+        border-radius: 15px;
+    }
+
+    .worker-work-heading h3 {
+        font-size: 16px;
+    }
+
+    .worker-work-heading p {
+        font-size: 11px;
+    }
+
+    .worker-work-stage {
+        height: 215px;
+        border-radius: 13px;
+    }
+
+    .worker-work-slide {
+        width: 89%;
+        border-radius: 13px;
+    }
+
+    .worker-work-slide--back {
+        transform: translateX(10%) scale(0.90);
+    }
+
+    .worker-work-label {
+        top: 8px;
+        left: 8px;
+        padding: 6px 9px;
+        font-size: 10px;
+    }
+
+    .worker-work-arrow {
+        width: 33px;
+        height: 33px;
+        font-size: 22px;
+    }
+
+    .worker-work-arrow.left {
+        left: 7px;
+    }
+
+    .worker-work-arrow.right {
+        right: 7px;
+    }
+
+    .worker-work-current-label {
+        font-size: 11px;
+    }
+
+    .worker-work-lightbox {
+        padding: 55px 12px;
+    }
+
+    .worker-work-lightbox-arrow {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+/* =========================================================
+   9. SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+    .worker-stack-card {
+        left: 4%;
+        width: 92%;
+    }
+
+    .worker-stack-card--front {
+        width: 92%;
+    }
+
+    .worker-stack-card--previous {
+        transform: translateX(-8%) scale(0.94);
+    }
+
+    .worker-stack-card--next {
+        transform: translateX(8%) scale(0.94);
+    }
+
+    .worker-stack-controls {
+        gap: 6px;
+    }
+
+    .worker-stack-arrow {
+        flex-basis: 32px;
+        width: 32px;
+        height: 32px;
+    }
+
+    .worker-card .listing-content {
+        padding: 12px;
+    }
+
+    .worker-card .worker-skills span {
+        padding: 5px 9px;
+        font-size: 10px;
+    }
+
+    .worker-work-carousel {
+        padding: 10px;
+    }
+
+    .worker-work-stage {
+        height: 190px;
+    }
+
+    .worker-work-slide {
+        width: 92%;
+    }
+
+    .worker-work-slide--back {
+        transform: translateX(7%) scale(0.92);
+    }
+
+    .worker-work-counter {
+        font-size: 11px;
+    }
+
+    .worker-work-footer {
+        gap: 7px;
+    }
+}
+
+/* =========================================================
+   10. EXTRA SMALL DEVICES
+========================================================= */
+
+@media (max-width: 320px) {
+    .worker-stack-card--front {
+        width: 94%;
+    }
+
+    .worker-stack-card {
+        width: 94%;
+        left: 3%;
+    }
+
+    .worker-work-heading {
+        align-items: flex-start;
+    }
+
+    .worker-work-stage {
+        height: 175px;
+    }
+
+    .worker-work-current-label {
+        font-size: 10px;
+    }
+}
+
+/* =========================================================
+   11. DARK MODE
+========================================================= */
+
+@media (prefers-color-scheme: dark) {
+    .worker-stack-card .worker-card,
+    .worker-work-carousel {
+        background: #17231c;
+        border-color: #304438;
+    }
+
+    .worker-card .listing-title,
+    .worker-card .worker-service-title,
+    .worker-work-heading h3,
+    .worker-work-empty strong {
+        color: #e1eee6;
+    }
+
+    .worker-card .worker-name,
+    .worker-work-current-label {
+        color: #c3d2c8;
+    }
+
+    .worker-card .worker-description p,
+    .worker-work-heading p {
+        color: #a4b5aa;
+    }
+
+    .worker-card .worker-contact-privacy,
+    .worker-work-empty {
+        background: #202f26;
+        border-color: #35483b;
+        color: #b5c5ba;
+    }
+
+    .worker-card .worker-skills span,
+    .worker-card .worker-availability,
+    .worker-stack-card .worker-peek-label,
+    .worker-work-counter {
+        background: #203b2c;
+        border-color: #315c43;
+        color: #8bd5ad;
+    }
+
+    .worker-stack-arrow {
+        background: #203126;
+        border-color: #365341;
+        color: #8bd5ad;
+    }
+
+    .worker-stack-count,
+    .worker-stack-indicators {
+        color: #a4b5aa;
+    }
+
+    .worker-work-stage {
+        background: #202f26;
+    }
+
+    .worker-work-empty,
+    .worker-work-error {
+        background: #202f26;
+        border-color: #35483b;
+    }
+}
+
+/* =========================================================
+   12. REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .worker-stack-card,
+    .worker-stack-arrow,
+    .worker-stack-dots button,
+    .worker-work-slide,
+    .worker-work-slide img,
+    .worker-work-arrow,
+    .worker-work-dot,
+    .worker-work-image-hint,
+    .worker-card .worker-image img {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .worker-work-loading-image {
+        animation: none;
+    }
+}

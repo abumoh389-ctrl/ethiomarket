@@ -1,0 +1,272 @@
+/* ========================================
+   WORKER / SERVICE POSTING FORM
+======================================== */
+
+.posting-form {
+    width: 100%;
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 32px;
+    background: #ffffff;
+    border: 1px solid #e5eee9;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-sizing: border-box;
+}
+
+.posting-form h2 {
+    margin: 0 0 4px;
+    color: #123d30;
+    font-size: 25px;
+    font-weight: 750;
+}
+
+.posting-form>p {
+    margin: 0 0 20px;
+    color: #718078;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ========================================
+   LABELS
+======================================== */
+
+.posting-form label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 2px;
+    color: #29483c;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+/* ========================================
+   INPUTS AND SELECTS
+======================================== */
+
+.posting-form input:not([type="file"]),
+.posting-form textarea,
+.posting-form select {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 1px solid #dce7e1;
+    border-radius: 9px;
+    background: #fbfdfc;
+    color: #243b31;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.posting-form textarea {
+    min-height: 115px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.posting-form input::placeholder,
+.posting-form textarea::placeholder {
+    color: #9aa9a1;
+}
+
+.posting-form input:focus,
+.posting-form textarea:focus,
+.posting-form select:focus {
+    border-color: #087f5b;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(8, 127, 91, 0.10);
+}
+
+.posting-form select {
+    cursor: pointer;
+}
+
+/* ========================================
+   FILE UPLOAD
+======================================== */
+
+.posting-form input[type="file"] {
+    width: 100%;
+    padding: 16px;
+    margin-top: 5px;
+    border: 1px dashed #9cc9b5;
+    border-radius: 10px;
+    background: #f5fbf7;
+    color: #426253;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.posting-form input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 9px 14px;
+    border: none;
+    border-radius: 7px;
+    background: #087f5b;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.posting-form input[type="file"]::file-selector-button:hover {
+    background: #06694b;
+}
+
+/* ========================================
+   IMAGE PREVIEW
+======================================== */
+
+.posting-form .image-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+    gap: 14px;
+    margin-top: 15px;
+}
+
+.posting-form .image-preview-grid>div {
+    min-width: 0;
+    padding: 8px;
+    overflow: hidden;
+    border: 1px solid #e1ebe5;
+    border-radius: 10px;
+    background: #f8fbf9;
+}
+
+.posting-form .image-preview-grid img {
+    display: block;
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 7px;
+    background: #edf3ef;
+}
+
+.posting-form .image-preview-grid button {
+    width: 100%;
+    margin-top: 8px;
+    padding: 8px;
+    border: 1px solid #f0caca;
+    border-radius: 7px;
+    background: #fff5f5;
+    color: #bd3434;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.posting-form .image-preview-grid button:hover {
+    background: #ffe5e5;
+}
+
+/* ========================================
+   SUBMIT BUTTON
+======================================== */
+
+.posting-form>button[type="submit"] {
+    width: 100%;
+    min-height: 49px;
+    margin-top: 22px;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 9px;
+    background: #087f5b;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.posting-form>button[type="submit"]:hover:not(:disabled) {
+    background: #06694b;
+    box-shadow: 0 5px 14px rgba(8, 127, 91, 0.18);
+    transform: translateY(-1px);
+}
+
+.posting-form>button[type="submit"]:disabled {
+    background: #91b9a8;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   ERROR AND SUCCESS MESSAGES
+======================================== */
+
+.posting-form .error-message,
+.posting-form .success-message {
+    padding: 12px 15px;
+    margin: 8px 0;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.posting-form .error-message {
+    border: 1px solid #f1caca;
+    background: #fff5f5;
+    color: #b42318;
+}
+
+.posting-form .success-message {
+    border: 1px solid #b9e4ca;
+    background: #effaf3;
+    color: #187343;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 768px) {
+    .posting-form {
+        max-width: 100%;
+        margin: 18px auto;
+        padding: 24px 18px;
+        border-radius: 12px;
+    }
+
+    .posting-form h2 {
+        font-size: 22px;
+    }
+
+    .posting-form .image-preview-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .posting-form {
+        margin: 10px auto;
+        padding: 19px 14px;
+    }
+
+    .posting-form h2 {
+        font-size: 20px;
+    }
+
+    .posting-form .image-preview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .posting-form input:not([type="file"]),
+    .posting-form textarea,
+    .posting-form select {
+        font-size: 14px;
+    }
+}

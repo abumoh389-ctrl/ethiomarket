@@ -1,0 +1,314 @@
+.portfolio-edit-page {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 22px 16px 48px;
+    display: grid;
+    gap: 14px;
+}
+
+.portfolio-edit-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.portfolio-edit-header > div > span {
+    color: #087f5b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+}
+
+.portfolio-edit-header h1 {
+    margin: 4px 0;
+}
+
+.portfolio-edit-header p {
+    margin: 0;
+    color: #64716b;
+}
+
+.portfolio-edit-header > button {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid #dde7e1;
+    border-radius: 9px;
+    background: #fff;
+    padding: 0 12px;
+    font-weight: 700;
+}
+
+.portfolio-edit-error {
+    padding: 12px 14px;
+    border: 1px solid #f0c9c4;
+    border-radius: 10px;
+    background: #fdf3f2;
+    color: #b42318;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.portfolio-edit-success {
+    padding: 12px 14px;
+    border: 1px solid #9cc7b3;
+    border-radius: 10px;
+    background: #edf5f0;
+    color: #046c4e;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.portfolio-edit-state {
+    display: grid;
+    place-items: center;
+    min-height: 240px;
+    border: 1px dashed #dde7e1;
+    border-radius: 12px;
+    color: #64716b;
+    gap: 10px;
+    text-align: center;
+}
+
+.portfolio-edit-state button {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid #dde7e1;
+    border-radius: 8px;
+    background: #fff;
+    padding: 0 12px;
+}
+
+.portfolio-edit-form {
+    display: grid;
+    gap: 12px;
+}
+
+.portfolio-edit-section {
+    padding: 16px;
+    border: 1px solid #dde7e1;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.portfolio-edit-section h2 {
+    margin: 0 0 12px;
+    font-size: 17px;
+}
+
+.portfolio-edit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.portfolio-edit-section label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 10px;
+    color: #34453d;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.portfolio-edit-section input,
+.portfolio-edit-section textarea,
+.portfolio-edit-section select {
+    width: 100%;
+    border: 1px solid #dce5df;
+    border-radius: 8px;
+    background: #fff;
+    padding: 10px;
+    outline: none;
+}
+
+.portfolio-edit-section input,
+.portfolio-edit-section select {
+    height: 42px;
+}
+
+.portfolio-edit-section textarea {
+    resize: vertical;
+}
+
+.portfolio-edit-photo-section {
+    margin-top: 12px;
+    padding: 12px;
+    border: 1px solid #edf1ef;
+    border-radius: 10px;
+}
+
+.portfolio-edit-photo-heading {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.portfolio-edit-photo-heading span {
+    color: #64716b;
+    font-size: 11px;
+}
+
+.portfolio-edit-photo-upload {
+    min-height: 48px !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 8px !important;
+    border: 1px dashed #9cc7b3 !important;
+    border-radius: 9px;
+    background: #f5faf7;
+    color: #087f5b !important;
+    cursor: pointer;
+}
+
+.portfolio-edit-photo-upload input {
+    display: none;
+}
+
+.portfolio-edit-photo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.portfolio-edit-photo-grid > div {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #edf1ef;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.portfolio-edit-photo-grid img {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+}
+
+.portfolio-edit-photo-caption {
+    width: 100%;
+    border: 0;
+    border-top: 1px solid #edf1ef;
+    padding: 6px 8px !important;
+    height: auto !important;
+    font-size: 11px;
+    outline: none;
+}
+
+.portfolio-edit-photo-grid button {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.94);
+    color: #b42318;
+}
+
+.portfolio-edit-save-button {
+    min-height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 9px;
+    background: #087f5b;
+    color: #fff;
+    padding: 0 20px;
+    font-weight: 800;
+    justify-self: start;
+}
+
+.portfolio-edit-save-button:disabled {
+    opacity: 0.6;
+}
+
+.portfolio-edit-danger-section {
+    border-color: #f0c9c4;
+}
+
+.portfolio-edit-danger-section h2 {
+    color: #b42318;
+}
+
+.portfolio-edit-danger-section p {
+    margin: 0 0 10px;
+    color: #64716b;
+    font-size: 13px;
+}
+
+.portfolio-edit-archive-button {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid #f0c9c4;
+    border-radius: 9px;
+    background: #fdf3f2;
+    color: #b42318;
+    padding: 0 14px;
+    font-weight: 700;
+}
+
+.portfolio-edit-archive-button:disabled {
+    opacity: 0.6;
+}
+
+.portfolio-edit-confirm {
+    display: grid;
+    gap: 10px;
+}
+
+.portfolio-edit-confirm p {
+    font-weight: 700;
+    color: #b42318;
+}
+
+.portfolio-edit-confirm-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.portfolio-edit-confirm-buttons > button:first-child {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid #dde7e1;
+    border-radius: 9px;
+    background: #fff;
+    padding: 0 14px;
+    font-weight: 700;
+}
+
+@media (max-width: 620px) {
+    .portfolio-edit-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-edit-photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .portfolio-edit-save-button {
+        justify-self: stretch;
+        justify-content: center;
+    }
+}

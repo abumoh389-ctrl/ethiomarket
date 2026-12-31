@@ -1,0 +1,416 @@
+/* =========================================
+   ETHIOMARKET — FAN PRODUCT STACK
+   Flat 2D | No rotation | No 3D
+   Responsive | Borderless
+========================================= */
+
+.product-stack-section {
+    --ps-brand: #087f5b;
+    --ps-ink: #14231d;
+    --ps-muted: #718078;
+
+    --ps-card-width: 300px;
+    --ps-card-height: 420px;
+    --ps-stage-height: 455px;
+
+    /* Horizontal exposure between cards */
+    --ps-edge-step: 9px;
+
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 10px 8px 12px;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    color: var(--ps-ink);
+    background: #f7faf8;
+
+    border: none;
+    border-radius: 16px;
+
+    box-sizing: border-box;
+}
+
+.product-stack-section *,
+.product-stack-section *::before,
+.product-stack-section *::after {
+    box-sizing: border-box;
+}
+
+/* =========================================
+   CAROUSEL STAGE
+========================================= */
+
+.product-stack-stage {
+    position: relative;
+    width: 100%;
+    height: var(--ps-stage-height);
+    margin: 0 auto;
+
+    overflow: hidden;
+
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.product-stack-glow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+
+    width: 75%;
+    height: 70%;
+
+    transform: translate(-50%, -50%);
+
+    background: radial-gradient(ellipse,
+            rgba(8, 127, 91, 0.12),
+            transparent 72%);
+
+    filter: blur(25px);
+    pointer-events: none;
+}
+
+.product-stack-cards {
+    position: absolute;
+    inset: 0;
+}
+
+/* =========================================
+   COMMON PRODUCT CARD
+========================================= */
+
+.product-stack-item {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+
+    width: var(--ps-card-width);
+    height: var(--ps-card-height);
+
+    max-width: calc(100% - 20px);
+
+    margin-left: calc(var(--ps-card-width) / -2);
+    margin-top: calc(var(--ps-card-height) / -2);
+
+    border: none;
+    border-radius: 16px;
+
+    transform-origin: center center;
+
+    transition:
+        transform 0.5s cubic-bezier(0.22, 0.8, 0.24, 1),
+        opacity 0.35s ease,
+        box-shadow 0.35s ease;
+
+    will-change: transform;
+}
+
+/* ProductCard fills the stack item */
+.product-stack-item .product-card {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    margin: 0;
+
+    overflow: hidden;
+
+    border: none;
+    border-radius: 16px;
+
+    background: #ffffff;
+}
+
+/* =========================================
+   FRONT PRODUCT
+========================================= */
+
+.product-stack-active {
+    z-index: 100;
+
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    box-shadow:
+        0 15px 35px rgba(16, 45, 32, 0.16),
+        0 4px 12px rgba(8, 127, 91, 0.07);
+}
+
+/* =========================================
+   BACKGROUND PRODUCTS
+========================================= */
+
+.product-stack-layer {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: none;
+
+    box-shadow:
+        0 5px 16px rgba(16, 45, 32, 0.11);
+}
+
+/* =========================================
+   HIDDEN PRODUCTS
+========================================= */
+
+.product-stack-hidden {
+    z-index: 1;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translate3d(0, 0, 0);
+}
+
+/* =========================================
+   NAVIGATION ARROWS
+========================================= */
+
+.product-stack-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 200;
+
+    display: grid;
+    place-items: center;
+
+    width: 38px;
+    height: 38px;
+    padding: 0;
+
+    color: var(--ps-brand);
+    background: rgba(255, 255, 255, 0.96);
+
+    border: none;
+    border-radius: 50%;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+
+    cursor: pointer;
+
+    transform: translateY(-50%);
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.product-stack-arrow:hover {
+    color: #ffffff;
+    background: var(--ps-brand);
+    box-shadow: 0 5px 16px rgba(8, 127, 91, 0.2);
+}
+
+.product-stack-arrow-left {
+    left: 8px;
+}
+
+.product-stack-arrow-right {
+    right: 8px;
+}
+
+.product-stack-arrow:focus-visible,
+.product-stack-dot:focus-visible {
+    outline: 2px solid #12b886;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   BOTTOM CONTROLS
+========================================= */
+
+.product-stack-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    min-height: 22px;
+    margin: 5px auto 0;
+}
+
+.product-stack-counter {
+    color: var(--ps-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.product-stack-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    max-width: 100%;
+    flex-wrap: wrap;
+}
+
+.product-stack-dot {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+
+    border: none;
+    border-radius: 99px;
+
+    background: rgba(8, 127, 91, 0.22);
+
+    cursor: pointer;
+
+    transition:
+        width 0.25s ease,
+        background 0.25s ease;
+}
+
+.product-stack-dot.active {
+    width: 21px;
+    background: var(--ps-brand);
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.product-stack-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 180px;
+    padding: 20px;
+
+    text-align: center;
+    color: var(--ps-brand);
+
+    background: #ffffff;
+    border: none;
+    border-radius: 12px;
+
+    box-shadow: 0 3px 12px rgba(20, 45, 33, 0.04);
+}
+
+.product-stack-empty h3 {
+    margin: 4px 0 0;
+    color: var(--ps-ink);
+    font-size: 1rem;
+}
+
+.product-stack-empty p {
+    margin: 0;
+    color: var(--ps-muted);
+    font-size: 0.85rem;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+    .product-stack-section {
+        --ps-card-width: 280px;
+        --ps-card-height: 400px;
+        --ps-stage-height: 430px;
+
+        --ps-edge-step: 7px;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+    .product-stack-section {
+        --ps-card-width: 260px;
+        --ps-card-height: 375px;
+        --ps-stage-height: 400px;
+
+        --ps-edge-step: 5px;
+
+        padding: 7px 5px 9px;
+        border-radius: 12px;
+    }
+
+    .product-stack-arrow {
+        width: 34px;
+        height: 34px;
+    }
+
+    .product-stack-arrow-left {
+        left: 5px;
+    }
+
+    .product-stack-arrow-right {
+        right: 5px;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+    .product-stack-section {
+        --ps-card-width: 235px;
+        --ps-card-height: 350px;
+        --ps-stage-height: 375px;
+
+        --ps-edge-step: 3px;
+    }
+
+    .product-stack-arrow {
+        width: 31px;
+        height: 31px;
+    }
+}
+
+/* =========================================
+   DARK THEME
+========================================= */
+
+[data-theme="dark"] .product-stack-section,
+.dark .product-stack-section {
+    --ps-ink: #edf5ef;
+    --ps-muted: #a6b5ac;
+
+    background: #101a15;
+}
+
+[data-theme="dark"] .product-stack-item .product-card,
+.dark .product-stack-item .product-card {
+    background: #17251f;
+}
+
+[data-theme="dark"] .product-stack-empty,
+.dark .product-stack-empty {
+    background: #17251f;
+}
+
+[data-theme="dark"] .product-stack-arrow,
+.dark .product-stack-arrow {
+    background: #20372b;
+    color: #edf5ef;
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .product-stack-item,
+    .product-stack-arrow,
+    .product-stack-dot {
+        transition-duration: 0.01ms !important;
+    }
+}

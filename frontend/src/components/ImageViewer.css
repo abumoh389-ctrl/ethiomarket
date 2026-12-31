@@ -1,0 +1,138 @@
+.image-viewer {
+    position: fixed;
+    z-index: 5000;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) 56px;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 14px 74px;
+    background: rgba(4, 20, 14, 0.95);
+}
+
+.image-viewer-figure {
+    min-width: 0;
+    height: min(86vh, 100%);
+    margin: 0;
+    display: grid;
+    place-items: center;
+    cursor: zoom-in;
+    overflow: hidden;
+}
+
+.image-viewer-figure.zoomed {
+    cursor: zoom-out;
+}
+
+.image-viewer-figure img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 6px;
+    transition: transform 220ms ease;
+}
+
+.image-viewer-figure.zoomed img {
+    transform: scale(1.85);
+}
+
+.image-viewer-close,
+.image-viewer-nav,
+.image-viewer-zoom {
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+}
+
+.image-viewer-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 46px;
+    height: 46px;
+}
+
+.image-viewer-nav {
+    width: 46px;
+    height: 46px;
+}
+
+.image-viewer-nav.prev {
+    grid-column: 1;
+}
+
+.image-viewer-nav.next {
+    grid-column: 3;
+}
+
+.image-viewer-meta {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #eafff4;
+    font-size: 12px;
+}
+
+.image-viewer-zoom {
+    width: auto;
+    height: 34px;
+    grid-auto-flow: column;
+    gap: 6px;
+    border-radius: 999px;
+    padding: 0 12px;
+    font-weight: 700;
+}
+
+.image-viewer-caption {
+    max-width: 60%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+    .image-viewer {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) auto auto;
+        padding: 12px 8px 68px;
+    }
+
+    .image-viewer-nav {
+        width: 42px;
+        height: 42px;
+        align-self: end;
+    }
+
+    .image-viewer-nav.prev {
+        grid-column: 1;
+        grid-row: 2;
+        justify-self: start;
+    }
+
+    .image-viewer-nav.next {
+        grid-column: 1;
+        grid-row: 2;
+        justify-self: end;
+    }
+
+    .image-viewer-figure.zoomed img {
+        transform: scale(1.5);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .image-viewer-figure img {
+        transition: none;
+    }
+}

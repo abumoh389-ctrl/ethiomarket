@@ -1,0 +1,190 @@
+.photo-profile-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--em2-space-4);
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding-bottom: var(--em2-space-5);
+}
+
+.photo-profile-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--em2-space-4);
+  padding: var(--em2-space-4);
+  border: 1px solid var(--em2-border);
+  border-radius: var(--em2-radius-lg);
+  background: var(--color-surface);
+}
+
+.photo-profile-avatar {
+  width: 76px;
+  height: 76px;
+}
+
+.photo-profile-identity {
+  display: flex;
+  flex: 1;
+  min-width: 220px;
+  flex-direction: column;
+  gap: var(--em2-space-1);
+}
+
+.photo-profile-identity h1 {
+  margin: 0;
+  font-size: 20px;
+  color: var(--color-text-main);
+}
+
+.photo-profile-username {
+  margin: 0;
+  color: var(--color-primary-dark);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.photo-profile-bio,
+.photo-profile-location {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.photo-profile-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--em2-space-3);
+  margin-top: var(--em2-space-2);
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.photo-profile-counts strong {
+  color: var(--color-text-main);
+}
+
+.photo-profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--em2-space-2);
+}
+
+.photo-profile-share,
+.photo-profile-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border: 1px solid var(--em2-border);
+  border-radius: var(--em2-radius-full);
+  background: var(--em2-surface);
+  color: var(--color-primary-dark);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.photo-profile-share:hover,
+.photo-profile-share:focus-visible,
+.photo-profile-edit:hover,
+.photo-profile-edit:focus-visible {
+  border-color: var(--color-primary);
+  background: var(--em2-primary-soft);
+}
+
+.photo-profile-posts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--em2-space-3);
+}
+
+.photo-profile-posts h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-text-main);
+}
+
+.photo-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--em2-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photo-profile-tile {
+  display: block;
+  aspect-ratio: 1;
+  border: 1px solid var(--em2-border);
+  border-radius: var(--em2-radius-md);
+  overflow: hidden;
+  background: var(--em2-surface-muted);
+}
+
+.photo-profile-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-profile-tile:hover img,
+.photo-profile-tile:focus-visible img {
+  transform: scale(1.03);
+}
+
+.photo-profile-tile-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--color-text-secondary);
+}
+
+.photo-profile-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--em2-space-2);
+  padding: var(--em2-space-5);
+}
+
+.photo-profile-page .spin {
+  animation: photo-profile-spin 1s linear infinite;
+}
+
+@keyframes photo-profile-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .photo-profile-page {
+    max-width: 100%;
+  }
+
+  .photo-profile-grid {
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-profile-page .spin {
+    animation: none !important;
+  }
+
+  .photo-profile-tile img {
+    transition: none !important;
+    transform: none !important;
+  }
+}
